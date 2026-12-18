@@ -1,6 +1,8 @@
 # Testing
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Check both entry points, mobile width and both themes. Verify a rule edit preserves credentials, a failed test reports failure, and a shared destination cannot be disconnected until events switch away. Test with disposable data and a stub provider. Verify session restrictions, stale revisions, mixed monitor failures, maintenance and public redaction with disposable data. Use stub destinations for delivery tests.
+**v2.23.0** · Exercise all 15 Settings sections, both themes, mobile navigation, keyboard dismissal, save failures and draft cancellation. Compare IP cards against the previous release. Run the iOS simulator against a disposable server and check the API key boundary.
+
+Check both entry points, mobile width and both themes. Verify a rule edit preserves credentials, a failed test reports failure, and a shared destination cannot be disconnected until events switch away. Test with disposable data and a stub provider. Verify session restrictions, stale revisions, mixed monitor failures, maintenance and public redaction with disposable data. Use stub destinations for delivery tests.
 
 Two complementary suites: **unit tests** catch broken logic, **smoke tests** catch broken plumbing.
 
@@ -17,7 +19,7 @@ bash scripts/test-deployment.sh
 ```
 
 
-In **v2.22.1**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
+In **v2.23.0**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
 ```bash
 cd /opt/ip-manager

@@ -1,10 +1,12 @@
 # Network Configuration
 
-Before IP Manager can manage your network, you need to tell it about your subnet layout. This is done through the **Settings** panel.
+Before IP Manager can manage your network, you need to tell it about your subnet layout. This is done through the [Settings](Settings) page.
 
 ---
 
 ## Opening Settings
+
+In v2.23.0, choose **Network**, check the live address allocation preview and select **Save changes**. The free card display switch takes effect immediately.
 
 Click the **⚙️ Settings** icon in the top-right toolbar (desktop), or tap **Settings** in the mobile Tools menu.
 
@@ -80,4 +82,4 @@ Both `/24` (e.g. `192.168.1.x`) and `/16` (e.g. `172.16.x.x`) networks are suppo
 
 Reservations are fixed DHCP assignments — devices that always get the same IP from the router, identified by MAC address. They can live anywhere on the network, including outside the static range.
 
-Add them under **Settings → DHCP Reservations** by entering the IP address. They appear in the app with a distinct styling so they're easy to identify.
+Add them under **Settings → Network → DHCP reservations** by entering comma-separated host numbers. They appear in the app with a distinct styling so they're easy to identify.

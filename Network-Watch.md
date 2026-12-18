@@ -1,6 +1,6 @@
 # Network Watch
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. See [Monitoring](Monitoring) for service checks and incidents.
+**v2.23.0** · Choose **Device history** for observations, **Watch settings** for configuration and **Device monitoring** for availability checks. On a phone these options are in the section menu.
 
 Added in **v2.11.0**. **Off by default.**
 

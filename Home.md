@@ -1,10 +1,10 @@
 # IP Manager
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. See [Monitoring](Monitoring) for service checks and incidents.
+**v2.23.0** · Open the [Settings guide](Settings) to find all 15 sections. Settings, Monitoring, Network Watch and Domain Tracker share navigation and theme controls. The IP cards keep their layout and information.
 
 A clean, fast web app for managing your home network's IP addresses — built to replace the spreadsheet you've been using for years.
 
-Documentation updated for **v2.22.1**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
+Documentation updated for **v2.23.0**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
 
 ---
 

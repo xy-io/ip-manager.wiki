@@ -1,5 +1,7 @@
 # Domain Tracker
 
+In v2.23.0 the sidebar or mobile section menu switches between **Domain Tracker** and **Registrar settings**. You can also open **Settings → Domain Registrars**.
+
 Open **Tools → Domains** to check when a registration expires. Choose **Add domain** for free public lookups or **Registrar settings** to connect one account per supported registrar. An upgrade keeps existing Cloudflare links and settings.
 
 ## Manual tracking and public lookups

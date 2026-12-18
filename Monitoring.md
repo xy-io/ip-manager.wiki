@@ -1,6 +1,8 @@
 # Monitoring
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Use the destination selector for incident rules and **Application events** for independent alerts such as backup failures. Choose a saved provider there to share its credentials.
+**v2.23.0** · The sidebar and mobile menu follow the [Settings](Settings) layout. Use Dashboard to exit. Notifications uses the same destinations and controls from either entry point.
+
+Use the destination selector for incident rules and **Application events** for independent alerts such as backup failures. Choose a saved provider there to share its credentials.
 
 From v2.22.0 open **Monitoring** above the IP cards on a server installation. Nothing runs until you choose a device profile or enable a service. Browser storage mode has no background scheduler. Closing the browser does not stop checks.
 

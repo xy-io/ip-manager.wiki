@@ -2,7 +2,9 @@
 
 For v2.21.5 or later, use Settings → Updates or the terminal. On v2.21.4 and earlier, use the terminal with a current backup. After the first upgrade completes, run `bash /opt/ip-manager/scripts/update.sh --check`. If the runtime, checkout or shortcut is incomplete, run `bash /opt/ip-manager/scripts/update.sh` once using the new script, then repeat the check. Wait for any existing update to finish first.
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. No notification migration step is required. After updating, check the selected destination and event toggles before sending a test.
+**v2.23.0** · Open [Settings](Settings) and choose Updates. The latest three releases appear alongside the update controls on wide screens. Open the full GitHub release history for older versions.
+
+No notification migration step is required. After updating, check the selected destination and event toggles before sending a test.
 
 IP Manager can be updated via the **in-app GUI updater** or by running the **update script** directly on the server.
 
@@ -10,7 +12,7 @@ IP Manager can be updated via the **in-app GUI updater** or by running the **upd
 
 ## Moving to v2.21.5
 
-The previous updater performs this upgrade. From v2.21.4 use Settings → Updates or the terminal command below. If the older screen stays on Updating or Restarting, reload and sign in to check the installed version. Do not launch another update while the first could still be running. A standalone legacy shortcut can bypass the current script.
+The previous updater performs this upgrade. From v2.21.5 use Settings → Updates or the terminal command below. If the older screen stays on Updating or Restarting, reload and sign in to check the installed version. Do not launch another update while the first could still be running. A standalone legacy shortcut can bypass the current script.
 
 ### Terminal upgrade and recovery
 

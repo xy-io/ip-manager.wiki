@@ -1,5 +1,6 @@
 **IP Manager**
 - [Home](Home)
+- [Settings](Settings)
 - [What's New](Whats-New)
 
 ---

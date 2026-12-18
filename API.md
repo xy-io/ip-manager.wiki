@@ -1,6 +1,8 @@
 # API
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Session-only GET `/api/notifications/config` returns config, catalogue and destinations. The ntfy summary includes server, topic and hasToken. Treat the topic as sensitive. POST accepts `provider` by saved kind or an empty string to use the separate URL. A referenced provider cannot be disconnected (409). POST `/api/notifications/test` checks the saved route even if disabled and returns 502 on rejection. Provider PUT accepts an optional name up to 60 characters. Use reuse for rule-only edits.
+**v2.23.0** · No API change. The web interface uses the existing API version 1.3. The following notification controls still require a browser session.
+
+Session-only GET `/api/notifications/config` returns config, catalogue and destinations. The ntfy summary includes server, topic and hasToken. Treat the topic as sensitive. POST accepts `provider` by saved kind or an empty string to use the separate URL. A referenced provider cannot be disconnected (409). POST `/api/notifications/test` checks the saved route even if disabled and returns 502 on rejection. Provider PUT accepts an optional name up to 60 characters. Use reuse for rule-only edits.
 
 From **v2.1.0** IP Manager exposes a documented HTTP API for external clients — Home Assistant, scripts, a phone. Clients authenticate with a named API key rather than your account password.
 
@@ -35,7 +37,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.3",
-  "serverVersion": "2.22.1",
+  "serverVersion": "2.23.0",
   "capabilities": {
     "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,

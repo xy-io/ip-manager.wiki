@@ -1,6 +1,6 @@
 # Notifications
 
-In **v2.22.1**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
+In **v2.23.0**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
 
 ## Set up a destination
 
@@ -9,7 +9,7 @@ Choose a service from the menu beside the bell. You can save one destination per
 1. Choose **ntfy**. Enter a display name, the HTTPS server address without a topic, and a topic. Use a random topic on an open server.
 2. For a private topic, use a dedicated account with write access only to this topic. Paste its access token in the optional token field. Keep phone credentials separate and give the subscriber read access. Check anonymous permissions on your [ntfy server](https://docs.ntfy.sh/config/).
 3. Set incident filters, recovery alerts and reminders. Quiet hours and the daily summary use server time. Save the destination.
-4. Open ntfy on the phone, tap **+**, select **Use another server** for self-hosting and enter the displayed server and topic. Subscribe. The QR code opens the web feed. It contains the subscription URL, never the bearer token. Keep it private.
+4. On iPhone, check **ntfy → Settings → Users** first. The [ntfy iOS app](https://github.com/binwiederhier/ntfy-ios/blob/6fe10b49bd6293db362f8b1ec66cc3b8eaf009cc/ntfy/Views/Settings/UserEditorView.swift) disables Save for a second user on the same server. Give the existing phone account read access to each subscribed topic. Keep publishing tokens separate. Open ntfy on the phone, tap **+**, select **Use another server** for self-hosting and enter the displayed server and topic. Subscribe. The QR code opens the web feed. It contains the subscription URL, never the bearer token. Keep it private.
 5. Choose **Send test notification**. A successful result confirms provider acceptance. Check the phone for receipt.
 
 ## Application events

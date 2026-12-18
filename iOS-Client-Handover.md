@@ -1,8 +1,10 @@
 # iOS client handover
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. API version 1.3 is unchanged. Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
+**v2.23.0** · The web redesign leaves API 1.3, key permissions, inventory conflict handling and monitoring payloads unchanged. Use the subnet grid as the product mark. Group controls under Network, Monitoring, Integrations and System where supported. Keep credential administration in the browser. No native app upgrade is required for this server release.
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.22.1**, written for whoever is building the iOS app.
+API version 1.3 is unchanged. Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
+
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.23.0**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -17,7 +19,7 @@ GET /api/capabilities
 ```json
 {
   "apiVersion": "1.3",
-  "serverVersion": "2.22.1",
+  "serverVersion": "2.23.0",
   "capabilities": {
     "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,

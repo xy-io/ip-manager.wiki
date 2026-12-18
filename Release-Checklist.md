@@ -1,6 +1,8 @@
 # Release checklist
 
-In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Verify subscription QR codes contain only the intended server and topic. Check that API keys cannot access setup, tests report provider rejection, and existing direct URLs survive an upgrade. Use synthetic screenshots.
+**v2.23.0** · Check that the dashboard, full-page tools, browser favicon and site share one subnet grid. Test desktop search, mobile navigation, theme switching, save and discard.
+
+Verify subscription QR codes contain only the intended server and topic. Check that API keys cannot access setup, tests report provider rejection, and existing direct URLs survive an upgrade. Use synthetic screenshots.
 
 Most of this is enforced by `npm test`. What is written here is the part a machine cannot decide.
 
