@@ -33,7 +33,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.2",
-  "serverVersion": "2.21.2",
+  "serverVersion": "2.21.3",
   "capabilities": {
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -310,6 +310,12 @@ The web session uses GET and PUT /api/ips?sync=1 with a revision, data and netwo
 A signed-in web session can request `GET /api/watch/devices?overview=1`. The response contains `enabled` (Pi-hole lookup), `leases`, `leaseError`, `arp`, `scannedAt` and an optional `warning`. This reads the latest discovery results without starting a scan. See [All devices](All-Devices).
 
 API keys always receive the standard Network Watch ledger response, including when the query parameter is present. API version 1.2 and the capability flags are unchanged.
+
+## v2.21.3 — Smaller server installations
+
+The public `apiVersion` remains 1.2. Domain IDs, registrar credentials, API routes and iOS response formats are unchanged.
+
+The server reads recent summaries from `server/release-notes.md` and full history from `CHANGELOG.md`. Neither endpoint depends on GitHub at runtime. Test sign-in, inventory, domain refresh and release notes across the two-step update.
 
 ## v2.21.2 — Four registrars and clearer public lookups
 

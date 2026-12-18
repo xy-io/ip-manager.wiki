@@ -6,7 +6,16 @@ Two complementary suites: **unit tests** catch broken logic, **smoke tests** cat
 
 ## Unit tests
 
-In **v2.21.2**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
+Run tests in a developer clone. Production installs omit the test directory. To include the external publication checks, fetch the approved revision into an unused directory and set `IP_MANAGER_PUBLISH_DIR` for the test process.
+
+```bash
+bash scripts/fetch-publication.sh ../publication
+IP_MANAGER_PUBLISH_DIR="$PWD/../publication" npm test
+bash scripts/test-deployment.sh
+```
+
+
+In **v2.21.3**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
 ```bash
 cd /opt/ip-manager

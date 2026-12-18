@@ -211,4 +211,4 @@ A record of every device that has ever joined your network — including guests'
 
 **Phase 3 — correlated incidents.** Using the [Topology](Topology) dependency graph so a failed switch produces *one* notification naming the affected devices, rather than one per device.
 
-See [the design document](https://github.com/xy-io/ip-manager/blob/main/wiki/Network-Watch-Design.md) for the reasoning.
+See [the design document](https://github.com/xy-io/ip-manager/wiki/Network-Watch-Design) for the reasoning.

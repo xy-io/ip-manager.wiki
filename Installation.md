@@ -35,10 +35,10 @@ curl -fsSL https://raw.githubusercontent.com/xy-io/ip-manager/main/install.sh | 
 ```
 
 The script will:
-- Install Node.js, npm, fping, arp-scan, and git
-- Clone the repository to `/opt/ip-manager`
+- Install Node.js 22, npm, fping, arp-scan, and git
+- Create a single-branch, filtered application checkout in `/opt/ip-manager`
 - Build the frontend
-- Install and start the `ip-manager` systemd service
+- Install and start the `ip-manager-api` systemd service
 - Configure Nginx as a reverse proxy on **port 80**
 - Generate a **unique random password** for first login
 - Print your credentials at the end

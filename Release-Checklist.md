@@ -81,7 +81,7 @@ The failure is not asking you to regenerate a file. It is the prompt to decide, 
 5. Version bumped in `package.json` **and** `src/shared/common.js`
 6. Entries written in `CHANGELOG.md`, `README.md`, `ROADMAP.md` and [What's New](Whats-New)
 7. Update all affected guides, API and iOS handover, roadmap status, screenshots and GitHub Pages. Keep only the three newest releases on the README and Pages front pages. Preserve the complete changelog and in-app notes. Check wiki links.
-8. Publish the `wiki/*.md` files to the separate GitHub wiki repository and compare the published pages with the source. Updating the main repository alone does not publish the wiki.
+8. Edit the guides in the root of the separate `ip-manager.wiki.git` checkout and the marketing files in its `site/` folder. Copy the newest four summaries to `server/release-notes.md`. Run tests with `IP_MANAGER_PUBLISH_DIR` pointing to the wiki checkout. Commit and push the wiki first. Record its full commit SHA in `.github/publication.sha` on main. The official release and Pages workflows fetch that exact revision. Forks can run the application tests without the publication checkout.
 9. Publish the static marketing files to the existing Cloudflare Worker for [ip-manager.app](https://ip-manager.app/). Include the homepage, privacy page, favicon and screenshots. Keep the Worker settings and previous version available for rollback. GitHub Pages is a separate mirror.
 10. Verify the release tag, live version, latest three releases, privacy link and screenshot on both sites. Check that the public roadmap and wiki match this release.
 
@@ -97,7 +97,7 @@ The failure is not asking you to regenerate a file. It is the prompt to decide, 
 
 Use an isolated database with simulated RDAP and Cloudflare responses. Add a manual domain, then connect an account containing that name. Verify that review, automatic import, disconnect and reconnect preserve the manual ID and source. Check that the token never appears in responses and that API keys cannot change settings. Test list, add, refresh and delete from the iOS client. Record the client build and any limits on live testing.
 
-Update both ROADMAP.md and IP_Manager_Roadmap.docx. Verify the three newest releases on GitHub and the marketing site.
+Update both ROADMAP.md and the wiki repository’s site/IP_Manager_Roadmap.docx. Verify the three newest releases on GitHub and the marketing site.
 
 For v2.21.1 and later, cancel a selection, confirm individual and bulk links, and verify that a stale selection changes nothing. Check IDs before and after unlinking with automatic import enabled. Simulate a Cloudflare outage, missing RDAP dates and successful recovery. Verify the setup links and all four counts in light and dark mode.
 

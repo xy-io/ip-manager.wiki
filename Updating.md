@@ -4,6 +4,18 @@ IP Manager can be updated via the **in-app GUI updater** or by running the **upd
 
 ---
 
+## Moving to v2.21.3
+
+**Upgrading from v2.21.2 or earlier?** Run `ip-manager-update` once to install this release. After it succeeds, run the same command again to apply the new checkout rules and Node 22 runtime. Keep a current backup and check each result before continuing.
+
+The same two passes work through **Settings → Updates** if your client offers the second run. Otherwise use the terminal. The first pass runs the previously installed updater, so its file list can still show the old documentation being removed. Git removes tracked files that are unchanged. It does not erase Git history. Older clones keep cached objects. No manual deletion or Git clean is needed.
+
+The second pass uses a sparse checkout. It keeps the app, build configuration, updater, recovery and smoke scripts, licence, changelog and recent release summaries. It excludes tests, developer documentation and workflows. New installations also use a filtered single-branch clone. Existing clones retain their original fetch configuration.
+
+Standard installations on Node 20 get an app-specific Node 22 runtime in `/opt/ip-manager/.runtime-node22`. The updater checks the SQLite binding and activates a systemd override for IP Manager only. The system `node -v` can still report 20. Verify the running service with `systemctl status ip-manager-api` and `systemctl show ip-manager-api -p ExecStart`.
+
+If the updater reports local edits, a custom service or a custom sparse checkout, preserve those changes and review them before proceeding. Do not force a reset. A failed restart triggers recovery of the previous code, dependencies, build and service runtime. Keep the recovery directory if the updater reports a recovery failure.
+
 ## Check the current version
 
 The installed version is shown in **Settings → About**, and in the top of the Settings panel subtitle.
@@ -46,7 +58,7 @@ The update takes 1–3 minutes depending on connection speed.
 ## What the update preserves
 
 - ✅ All your IP entries, networks, tags, notes
-- ✅ Domain Tracker data
+- ✅ Domain Tracker data, registrar account links and the database’s companion `.registrar-key` file
 - ✅ Your credentials — `credentials.env` is gitignored, and the update script snapshots it before pulling and restores it if git removes it
 - ✅ App settings and Proxmox configuration
 - ✅ The SQLite database (`server/ip-manager.db` is never tracked by git)
