@@ -1,5 +1,7 @@
 # Network Watch
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+
 Added in **v2.11.0**. **Off by default.**
 
 A record of the device identities seen on your network, so you can tell *something I have never seen* from *something that simply changed address*.

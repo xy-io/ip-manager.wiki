@@ -1,5 +1,7 @@
 # Testing
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages. Verify session restrictions, stale revisions, mixed monitor failures, maintenance and public redaction with disposable data. Use stub destinations for delivery tests.
+
 Two complementary suites: **unit tests** catch broken logic, **smoke tests** catch broken plumbing.
 
 ---
@@ -15,7 +17,7 @@ bash scripts/test-deployment.sh
 ```
 
 
-In **v2.21.5**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
+In **v2.22.0**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
 ```bash
 cd /opt/ip-manager

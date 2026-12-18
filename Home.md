@@ -1,8 +1,10 @@
 # IP Manager
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+
 A clean, fast web app for managing your home network's IP addresses — built to replace the spreadsheet you've been using for years.
 
-Documentation updated for **v2.21.5**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
+Documentation updated for **v2.22.0**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
 
 ---
 

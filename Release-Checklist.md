@@ -1,5 +1,7 @@
 # Release checklist
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+
 Most of this is enforced by `npm test`. What is written here is the part a machine cannot decide.
 
 The standing rule: **a platform change updates the API documentation in the same release.** The web front end and the native client are built in different places, and the only thing holding them in step is the written contract.

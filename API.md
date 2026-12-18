@@ -1,5 +1,7 @@
 # API
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+
 From **v2.1.0** IP Manager exposes a documented HTTP API for external clients — Home Assistant, scripts, a phone. Clients authenticate with a named API key rather than your account password.
 
 For the Home Assistant sensor endpoints specifically, see [Home Assistant API](Home-Assistant-API).
@@ -32,9 +34,10 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 
 ```json
 {
-  "apiVersion": "1.2",
-  "serverVersion": "2.21.5",
+  "apiVersion": "1.3",
+  "serverVersion": "2.22.0",
   "capabilities": {
+    "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
     "dns": true, "subnetBlocks": true, "proxmox": true,
@@ -45,7 +48,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 }
 ```
 
-`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.2** as of v2.18.0.
+`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.3** as of v2.22.0.
 
 **Test `capabilities`, not `apiVersion` or the server version.** A capability flag answers the only question a client actually has — "can I call this?" — and stays correct when a feature is present but switched off (`networkWatch` is `true` on any server that has the endpoints; whether the user enabled it is answered by `GET /api/watch/status`).
 
@@ -354,3 +357,38 @@ Treat a missing `source` as manual. For `source: "cloudflare"`, allow optional `
 ## v2.20.0 — Dashboard and discovery
 
 The server keeps `apiVersion` 1.2 and all existing routes. Entries support an optional UTC `maintenanceUntil` timestamp. The server clears timed maintenance and advances `lastModified` when the deadline passes. Browser sessions receive `nextScanAt`, `running`, `stale` and `failed` from `GET /api/watch/devices?overview=1`. API keys keep their existing ledger response.
+
+
+## Monitoring and incidents · v2.22.0
+
+The following client paths are relative to /api/monitoring. Device IDs follow network, address and recorded MAC. Send X-API-Key over HTTPS. Fall back to the original ping and service-health calls if capabilities.monitoring is absent. Never cache credentials in URLs.
+
+GET /snapshot returns observedAt (UTC ISO 8601), devices, services, incidents and admin (boolean). Treat IDs as opaque strings. A device has id, ip, name, networkId, policy and maintenance. Policy contains revision (integer, zero initially), profile (always, intermittent or ignore), trusted, maintenance, intervalSeconds and failures. A service has id, deviceID, name, kind (https, http, ping, tcp, dns, tls, keyword, json, heartbeat or docker), enabled, state (pending, up, down, paused or unknown), revision, responseMs (nullable), checkedAt (nullable), intervalSeconds, failures and parentID (nullable). Automatic presence checks have automatic true. Incident fields include id, serviceID, name, revision, state (open or resolved), openedAt, acknowledgedAt, silencedUntil, resolvedAt and events [{at,message}]. Timestamps are UTC strings or null. Acknowledging does not resolve.
+
+GET /services/:id/history?range=24h returns range, samples [{at,state,responseMs}], uptime (nullable percent), total and failures. Ranges are 1h, 24h, 7d, 30d, 90d and 1yr. Never substitute zero for missing data.
+
+Write keys may PATCH /devices/:id/policy with revision and changed fields. POST /incidents/:id/actions with revision and action (acknowledge, silence, resume). Silence requires silencedUntil in UTC. Refresh snapshot on success. On 409 retain draft and reload before reapplying. A read key cannot write. Existing IP edits are independent.
+
+Browser session required for target editing, running checks, provider configuration, status publication and imports. Do not request or store browser passwords. Show Open in web app when admin is false. Native APNs remain unsupported. See the wiki for administrative routes. No changes required to old inventory or registrar DTOs.
+
+
+### Routes
+
+- `DELETE /api/monitoring/providers/:kind`
+- `DELETE /api/monitoring/services/:id`
+- `GET /api/monitoring/services/:id/history`
+- `GET /api/monitoring/snapshot`
+- `GET /api/status/:slug`
+- `PATCH /api/monitoring/devices/:id/policy`
+- `PATCH /api/monitoring/services/:id`
+- `POST /api/heartbeat/:id`
+- `POST /api/monitoring/imports/:id/commit`
+- `POST /api/monitoring/imports/preview`
+- `POST /api/monitoring/incidents/:id/actions`
+- `POST /api/monitoring/providers/:kind/test`
+- `POST /api/monitoring/services`
+- `POST /api/monitoring/services/test`
+- `PUT /api/monitoring/page`
+- `PUT /api/monitoring/providers`
+
+Public status needs a published slug. Heartbeat requires a per-service bearer token. Remaining routes beyond the client operations above require an authenticated browser.

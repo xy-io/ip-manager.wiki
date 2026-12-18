@@ -1,5 +1,7 @@
 # Notifications
 
+See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+
 From **v2.2.0** IP Manager can push an alert when something on your network changes — a device drops off, a health check starts failing, a domain is about to expire. It sends directly to [ntfy](https://ntfy.sh) or any webhook endpoint, so Home Assistant is not required.
 
 Configure it in **Settings → Notifications**.
