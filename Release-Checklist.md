@@ -1,6 +1,6 @@
 # Release checklist
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Verify subscription QR codes contain only the intended server and topic. Check that API keys cannot access setup, tests report provider rejection, and existing direct URLs survive an upgrade. Use synthetic screenshots.
 
 Most of this is enforced by `npm test`. What is written here is the part a machine cannot decide.
 

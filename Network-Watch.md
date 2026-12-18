@@ -1,6 +1,6 @@
 # Network Watch
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. See [Monitoring](Monitoring) for service checks and incidents.
 
 Added in **v2.11.0**. **Off by default.**
 

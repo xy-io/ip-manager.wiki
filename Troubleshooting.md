@@ -1,8 +1,8 @@
 # Troubleshooting
 
-For v2.21.5, use Settings → Updates or the terminal. On v2.21.4 and earlier, use the terminal with a current backup. After the first upgrade completes, run `bash /opt/ip-manager/scripts/update.sh --check`. If the runtime, checkout or shortcut is incomplete, run `bash /opt/ip-manager/scripts/update.sh` once using the new script, then repeat the check. Wait for any existing update to finish first.
+For v2.21.5 or later, use Settings → Updates or the terminal. On v2.21.4 and earlier, use the terminal with a current backup. After the first upgrade completes, run `bash /opt/ip-manager/scripts/update.sh --check`. If the runtime, checkout or shortcut is incomplete, run `bash /opt/ip-manager/scripts/update.sh` once using the new script, then repeat the check. Wait for any existing update to finish first.
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. If ntfy accepts a test but the phone stays silent, check the exact server and topic, subscriber read permission, phone notification permissions and mute settings. If the provider rejects the test, check the publishing token and topic write permission.
 
 Common issues and how to fix them.
 

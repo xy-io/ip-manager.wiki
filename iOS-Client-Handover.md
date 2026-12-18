@@ -1,8 +1,8 @@
 # iOS client handover
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. API version 1.3 is unchanged. Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.22.0**, written for whoever is building the iOS app.
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.22.1**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -17,7 +17,7 @@ GET /api/capabilities
 ```json
 {
   "apiVersion": "1.3",
-  "serverVersion": "2.22.0",
+  "serverVersion": "2.22.1",
   "capabilities": {
     "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,

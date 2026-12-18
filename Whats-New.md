@@ -4,6 +4,16 @@ For the full release history see the [CHANGELOG](https://github.com/xy-io/ip-man
 
 ---
 
+## v2.22.1 — Notifications in one place
+
+Open **Settings → Notifications** or **Monitoring → Notifications**. For ntfy, copy the topic, subscribe on your phone and send a test. The QR code opens the web feed. Check the phone itself to confirm receipt.
+
+Under **Application events**, keep your existing URL or choose a saved destination. Existing delivery settings stay in place. Incident quiet hours and repeats apply only to monitoring.
+
+[Notification guide](https://github.com/xy-io/ip-manager/wiki/Notifications)
+
+---
+
 ## v2.22.0 — Device and service monitoring
 
 Open **Monitoring** above the IP cards to add service checks, review incidents and send alerts through ntfy or another destination. Checks and publishing start off. Existing IP cards and the discovery ledger stay in place.

@@ -345,7 +345,7 @@
 
 <!-- WHAT'S NEW BANNER -->
 <div class="whats-new-bar">
-  <strong>v2.22.0</strong> — Monitor your home lab and send alerts with ntfy.
+  <strong>v2.22.1</strong> — Set up phone alerts and manage notifications in one place.
   <a href="#changelog">See what's new →</a>
 </div>
 
@@ -471,7 +471,7 @@
       <div class="feat-card">
         <div class="feat-icon amber">🔔</div>
         <h3>Notifications &amp; Activity Log</h3>
-        <p>Send device-offline, service-health, domain-expiry and backup-failure alerts to ntfy or a webhook. Consecutive-failure thresholds reduce transient ping alerts. Review the latest 500 activity events, including sign-ins and inventory changes.</p>
+        <p>Send application events to a saved monitoring destination or a separate ntfy or webhook URL. Consecutive-failure thresholds reduce transient ping alerts. Review the latest 500 activity events, including sign-ins and inventory changes.</p>
       </div>
 
       <div class="feat-card">
@@ -650,7 +650,7 @@
 
       <div class="integ-card">
         <div class="integ-icon" style="background:rgba(16,185,129,.12)">🔔</div>
-        <div><h3>ntfy &amp; Webhooks</h3><p>Choose which operational events to send to your notification service, test delivery, and set the offline threshold. These alerts cover tracked devices and services; Network Watch itself remains observation-only.</p></div>
+        <div><h3>ntfy &amp; seven more services</h3><p>Connect a phone, copy the topic and test delivery. Route incidents by severity and set quiet hours. Application events have their own controls.</p></div>
       </div>
 
       <div class="integ-card">
@@ -724,9 +724,9 @@
 
       <div style="background:var(--slate-900);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:1.5rem;">
         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald);margin-bottom:.6rem">Latest release</div>
-        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.22.0</div>
-        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Monitor devices and services</div>
-        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Monitor several services per IP, inspect response history and acknowledge incidents. Send alerts through ntfy or seven other providers. Review a Kuma export or share selected service states. <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Monitoring">Setup guide</a> · <a style="color:var(--emerald)" href="screenshots/monitor-light-220.png">Light view</a> · <a style="color:var(--emerald)" href="screenshots/monitor-dark-220.png">Dark view</a></p>
+        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.22.1</div>
+        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Notifications in one place</div>
+        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Connect your phone to ntfy, test delivery and choose when alerts arrive. Use a saved destination for application events or keep a separate URL. <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Notifications">Setup guide</a> · <a style="color:var(--emerald)" href="screenshots/notifications-light-221.png">Light view</a> · <a style="color:var(--emerald)" href="screenshots/notifications-dark-221.png">Dark view</a></p>
         <a href="https://github.com/xy-io/ip-manager/releases/latest" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none;">
           View release notes
@@ -740,11 +740,11 @@
           <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;">
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.21.5</strong> — Browser updates that survive a restart</span>
+              <span><strong style="color:#e2e8f0">v2.22.0</strong> — Device and service monitoring</span>
             </li>
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.21.4</strong> — Installation checks and shortcut repair</span>
+              <span><strong style="color:#e2e8f0">v2.21.5</strong> — Browser updates that survive a restart</span>
             </li>
           </ul>
         </div>
@@ -835,7 +835,7 @@
 </section>
 
 <footer>
-  <p>IP Manager v2.22.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
+  <p>IP Manager v2.22.1 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
   <p><a href="privacy.html" style="color:#6ee7b7">iPhone &amp; iPad app privacy policy</a></p>
 </footer>
 

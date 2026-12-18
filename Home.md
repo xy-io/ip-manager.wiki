@@ -1,10 +1,10 @@
 # IP Manager
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. See [Monitoring](Monitoring) for service checks and incidents.
 
 A clean, fast web app for managing your home network's IP addresses — built to replace the spreadsheet you've been using for years.
 
-Documentation updated for **v2.22.0**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
+Documentation updated for **v2.22.1**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
 
 ---
 
@@ -23,7 +23,7 @@ Documentation updated for **v2.22.0**. Deploy it as a lightweight LXC container 
 | 🔌 [API](API) | Named API keys and the full endpoint reference |
 | 📱 [iOS Client Handover](iOS-Client-Handover) | Everything a native client needs, since v2.3.0 |
 | 🏠 [Home Assistant API](Home-Assistant-API) | Pull network data into Home Assistant |
-| 🔔 [Notifications](Notifications) | Alerts via ntfy or webhook when something breaks |
+| 🔔 [Notifications](Notifications) | Phone setup, delivery tests and application alerts |
 | 📋 [Activity Log](Activity-Log) | Who signed in and what changed |
 | 🕸 [Topology](Topology) | How your devices depend on each other |
 | 📡 [mDNS Discovery](mDNS-Discovery) | Friendly names, straight from the network |
@@ -54,7 +54,7 @@ Documentation updated for **v2.22.0**. Deploy it as a lightweight LXC container 
 - **QR codes** — generate a QR code for any IP entry
 - **CIDR & subnet calculators** — built-in network calculators in the Tools menu
 - **HTTP API** — named, scoped API keys for external clients; per-entry create/update/delete plus read-only status endpoints for Home Assistant
-- **Notifications** — push to ntfy or any webhook when a device goes offline, a health check fails, or a domain nears expiry, with flap protection
+- **Notifications** — use a saved destination or a separate URL when a device goes offline, a health check fails, or a domain nears expiry, with flap protection
 - **Activity log** — system-level record of sign-ins, key changes, and configuration updates
 - **Device history** — per-device timeline of outages and health changes
 - **Topology view** — auto-derived diagram of device relationships, with impact analysis

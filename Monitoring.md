@@ -1,5 +1,7 @@
 # Monitoring
 
+In **v2.22.1**, Settings and Monitoring open the same [Notifications](Notifications) screen. Existing destinations and event choices stay in place. Use the destination selector for incident rules and **Application events** for independent alerts such as backup failures. Choose a saved provider there to share its credentials.
+
 From v2.22.0 open **Monitoring** above the IP cards on a server installation. Nothing runs until you choose a device profile or enable a service. Browser storage mode has no background scheduler. Closing the browser does not stop checks.
 
 ## Start with one device
@@ -7,7 +9,7 @@ From v2.22.0 open **Monitoring** above the IP cards on a server installation. No
 1. Select **Network Watch** inside Monitoring. Search your inventory by name or IP. Use **Tools → Network Watch** to discover and add devices first.
 2. Open **Manage**. Choose **Always on** for servers, **Intermittent** for devices that sleep or **Ignore** to skip device checks. Choose the interval and number of failures. Save your preferences. Trust is an independent review flag. It does not grant network access.
 3. Add a service monitor. A NAS can respond to ping while its media service returns an error. Give each service its own name, interval and failure threshold. Select a parent to suppress duplicate alerts during a shared outage. Run a check before enabling it.
-4. Choose **Notifications** inside Monitoring and configure a destination. Use **Test saved destination** to send a real message. Confirm receipt before relying on alerts.
+4. Choose **Notifications** inside Monitoring and configure a destination. Use **Send test notification** to send a real message. Confirm receipt before relying on alerts.
 5. Open **Service history** to review observations and follow an outage into **Incidents**. Acknowledgement stops reminders. Silence lasts one hour in the web app. Resuming does not clear an acknowledgement. A successful check closes the incident. Maintenance keeps recording results and suppresses alerts.
 
 Policies follow the network, address and recorded MAC. Recheck associations after changing an IP, network or MAC. A missing inventory match produces an unknown result. Existing Settings → Notifications continues to handle the original application events. Review both configurations to avoid overlapping alerts.

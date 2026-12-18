@@ -1,26 +1,24 @@
 # Notifications
 
-See [Monitoring](Monitoring) for **v2.22.0** service checks, notification destinations, incidents and opt-in status pages.
+In **v2.22.1**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
 
-From **v2.2.0** IP Manager can push an alert when something on your network changes — a device drops off, a health check starts failing, a domain is about to expire. It sends directly to [ntfy](https://ntfy.sh) or any webhook endpoint, so Home Assistant is not required.
+## Set up a destination
 
-Configure it in **Settings → Notifications**.
+Choose a service from the menu beside the bell. You can save one destination per service. See [Monitoring](Monitoring) for the eight providers and incident rules. Saving enables monitoring delivery. A rule change keeps credentials. **Edit destination** replaces credentials, so re-enter the token if needed.
 
----
+1. Choose **ntfy**. Enter a display name, the HTTPS server address without a topic, and a topic. Use a random topic on an open server.
+2. For a private topic, use a dedicated account with write access only to this topic. Paste its access token in the optional token field. Keep phone credentials separate and give the subscriber read access. Check anonymous permissions on your [ntfy server](https://docs.ntfy.sh/config/).
+3. Set incident filters, recovery alerts and reminders. Quiet hours and the daily summary use server time. Save the destination.
+4. Open ntfy on the phone, tap **+**, select **Use another server** for self-hosting and enter the displayed server and topic. Subscribe. The QR code opens the web feed. It contains the subscription URL, never the bearer token. Keep it private.
+5. Choose **Send test notification**. A successful result confirms provider acceptance. Check the phone for receipt.
 
-## Choosing a destination
+## Application events
 
-### ntfy
+Select **Application events** and choose a saved destination or **Separate URL**. Select triggers and save. Sharing uses the saved credentials and leaves the separate URL available. Change this selection before disconnecting a shared provider. Incident quiet hours and repeats do not apply here. Avoid enabling duplicate device checks in both places.
 
-The simplest option. Pick a topic name, point the app at it, and install the ntfy app on your phone.
+### Separate ntfy URL
 
-```
-https://ntfy.sh/my-ipmanager-alerts-7fx2
-```
-
-Alerts arrive as plain-text push notifications titled "IP Manager", with high priority for anything actually broken.
-
-> Choose a **hard-to-guess topic name**. On the public ntfy.sh server, anyone who knows your topic can read your alerts — and they contain device names and IP addresses. A random suffix is enough. Self-hosting ntfy avoids the issue entirely.
+Use the full topic URL, for example `https://notify.example/my-topic`. For bearer authentication choose a saved destination instead.
 
 ### Webhook
 
@@ -42,7 +40,7 @@ Useful for Discord or Slack relays, n8n, Node-RED, or your own script.
 
 ## Testing before enabling
 
-**Send test** delivers a message using the saved URL regardless of whether notifications are switched on, so you can confirm delivery first. If nothing arrives:
+**Test saved settings** delivers a message using the saved destination regardless of whether notifications are switched on, so you can confirm delivery first. If nothing arrives:
 
 - Check the URL is exactly right, including `https://`
 - Confirm the server itself can reach it — the request comes from the LXC, not your browser: `curl -d "test" https://ntfy.sh/your-topic`
@@ -94,7 +92,7 @@ The domain refresh runs every 24 hours, and anything within 30 days of expiry ra
 Alerts contain device names, IP addresses, and domain names. That is inherent — an alert saying "something is offline" would be useless. But it means the destination should be one you control or trust:
 
 - The message body goes to whatever URL you configure; IP Manager does not filter it
-- On public ntfy.sh, topic names are the only access control
+- Anyone who knows an unprotected topic may read alerts
 - Use `https://` so the alert is encrypted in transit
 - Only a signed-in user can change the destination — an API key cannot, whatever its scope, so a leaked key cannot be used to redirect your alerts
 
@@ -103,7 +101,7 @@ Alerts contain device names, IP addresses, and domain names. That is inherent �
 ## Troubleshooting
 
 **Nothing arrives, no errors in the log**
-The event may not be enabled, or notifications may be off entirely. Check both, then use **Send test**, which bypasses those toggles.
+The event may not be enabled, or notifications may be off entirely. Check both, then use **Test saved settings**, which bypasses those toggles.
 
 **`[notify] delivery failed: getaddrinfo ENOTFOUND`**
 The server cannot resolve the hostname. Check DNS inside the container.
