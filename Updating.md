@@ -4,13 +4,24 @@ IP Manager can be updated via the **in-app GUI updater** or by running the **upd
 
 ---
 
-## Moving to v2.21.3
+## Moving to v2.21.4
 
-**Upgrading from v2.21.2 or earlier?** Run `ip-manager-update` once to install this release. After it succeeds, run the same command again to apply the new checkout rules and Node 22 runtime. Keep a current backup and check each result before continuing.
+Keep a recent backup, including the SQLite database, its companion registrar key and credentials. Use a root shell on the server. An update briefly restarts IP Manager.
 
-The same two passes work through **Settings → Updates** if your client offers the second run. Otherwise use the terminal. The first pass runs the previously installed updater, so its file list can still show the old documentation being removed. Git removes tracked files that are unchanged. It does not erase Git history. Older clones keep cached objects. No manual deletion or Git clean is needed.
+1. On a standard v2.21.3 installation run `ip-manager-update`. If you have an older standalone shortcut or are unsure, run `bash /opt/ip-manager/scripts/update.sh` directly instead.
+2. After a successful update run `bash /opt/ip-manager/scripts/update.sh --check`. The script that starts an upgrade keeps running until it exits. The first run from an older release may finish without the new summary.
+3. If only the shortcut fails, run `bash /opt/ip-manager/scripts/update.sh --repair-wrapper` and repeat the check. Repair saves an existing regular file alongside the shortcut and replaces it atomically. It refuses symlinks and does not restart the service. Review any custom launcher before replacing it.
+4. If upgrading from v2.21.2 or earlier left the default service on Node 20 or the checkout untrimmed, review local edits and service overrides first. On a standard installation run `bash /opt/ip-manager/scripts/update.sh` from the new release once and repeat the check. Stop on a failed update and review the error before retrying.
 
-The second pass uses a sparse checkout. It keeps the app, build configuration, updater, recovery and smoke scripts, licence, changelog and recent release summaries. It excludes tests, developer documentation and workflows. New installations also use a filtered single-branch clone. Existing clones retain their original fetch configuration.
+### Reading the results
+
+The check compares the executable of the systemd main process with the expected Node binary, verifies Node 22 or newer, checks the local authentication endpoint, compares sparse checkout rules and checks required and excluded files. It also checks the shortcut against the installer. Exit code zero means all these checks passed. It does not contact registrars.
+
+The installation size includes Git history, dependencies, application data and any private runtime. The private runtime figure is part of the total. Older checkouts can retain cached Git objects. The Node distribution includes headers for native builds. Leave them in place. Never delete the runtime or use Git clean to reclaim space.
+
+Updates running the new script check the runtime after restart and attempt recovery on a mismatch. A later checkout or shortcut failure leaves the responding service in place and reports a failed update. Review any retained local files individually. Do not delete user-created folders.
+
+The application uses a sparse checkout. It keeps the app, build configuration, updater, recovery and smoke scripts, licence, changelog and recent release summaries. It excludes tests, developer documentation and workflows. New installations also use a filtered single-branch clone. Existing clones retain their original fetch configuration.
 
 Standard installations on Node 20 get an app-specific Node 22 runtime in `/opt/ip-manager/.runtime-node22`. The updater checks the SQLite binding and activates a systemd override for IP Manager only. The system `node -v` can still report 20. Verify the running service with `systemctl status ip-manager-api` and `systemctl show ip-manager-api -p ExecStart`.
 

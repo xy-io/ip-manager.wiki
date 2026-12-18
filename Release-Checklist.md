@@ -102,3 +102,7 @@ Update both ROADMAP.md and the wiki repository’s site/IP_Manager_Roadmap.docx.
 For v2.21.1 and later, cancel a selection, confirm individual and bulk links, and verify that a stale selection changes nothing. Check IDs before and after unlinking with automatic import enabled. Simulate a Cloudflare outage, missing RDAP dates and successful recovery. Verify the setup links and all four counts in light and dark mode.
 
 For v2.21.2 and later, exercise all four registrars with synthetic credentials and overlapping lists. Verify independent sync and disconnect, pagination, incomplete responses, invalid credentials and preservation of existing Cloudflare links. Check the public lookup explanation and source filters. Run native list and refresh against all four sources. Record whether provider checks used fixtures or live accounts.
+
+## Installation checks from v2.21.4
+
+Run the deployment tests. On a test installation, use the previous release to pull the candidate and run the new script with `--check`. Verify the service executable and installation size. Confirm shortcut repair preserves the previous file and a second repair makes no change.

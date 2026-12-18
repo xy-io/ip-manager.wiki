@@ -200,3 +200,7 @@ If you've worked through the above and are still stuck, [open an issue on GitHub
 The quickest way to gather all of this is **Settings → Support → Download support bundle**, which packages system info, service status, and recent logs into a single file.
 
 > From **v2.4.0** the bundle redacts passwords, hashes, API keys and tokens automatically. On earlier versions it could contain the generated startup password — if you shared one, treat those credentials as exposed and change them.
+
+## Installation checks from v2.21.4
+
+If the reported release changed but the process still uses Node 20, follow [Updating](Updating) to check the actual runtime and repair an outdated shortcut. Preserve custom service files and local edits.

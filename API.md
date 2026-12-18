@@ -33,7 +33,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.2",
-  "serverVersion": "2.21.3",
+  "serverVersion": "2.21.4",
   "capabilities": {
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -310,6 +310,10 @@ The web session uses GET and PUT /api/ips?sync=1 with a revision, data and netwo
 A signed-in web session can request `GET /api/watch/devices?overview=1`. The response contains `enabled` (Pi-hole lookup), `leases`, `leaseError`, `arp`, `scannedAt` and an optional `warning`. This reads the latest discovery results without starting a scan. See [All devices](All-Devices).
 
 API keys always receive the standard Network Watch ledger response, including when the query parameter is present. API version 1.2 and the capability flags are unchanged.
+
+## v2.21.4 — Verify your installation after updates
+
+The update result keeps its existing status, timestamp, message and log fields. Display the message as text. Its wording can change. No route, capability, iOS payload or registrar field has changed. API version 1.2 remains current.
 
 ## v2.21.3 — Smaller server installations
 

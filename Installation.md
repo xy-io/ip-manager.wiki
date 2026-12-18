@@ -106,3 +106,7 @@ If you want to access IP Manager via a hostname (e.g. `ipmanager.home.lab`) rath
 - [First Login & Security](First-Login)
 - [Network Configuration](Network-Configuration)
 - [Importing Devices](Importing-Devices)
+
+## Installation checks from v2.21.4
+
+After installation, run `bash /opt/ip-manager/scripts/update.sh --check` as root. The report includes the active runtime, checkout and disk use. See [Updating](Updating).

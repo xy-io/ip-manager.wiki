@@ -1,6 +1,6 @@
 # iOS client handover
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.21.3**, written for whoever is building the iOS app.
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.21.4**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -15,7 +15,7 @@ GET /api/capabilities
 ```json
 {
   "apiVersion": "1.2",
-  "serverVersion": "2.21.3",
+  "serverVersion": "2.21.4",
   "capabilities": {
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -310,6 +310,10 @@ The web session uses GET and PUT /api/ips?sync=1 with a revision, data and netwo
 ## v2.19.0 — All devices and dashboard filters
 
 No native update is required for API 1.2. Continue calling `GET /api/watch/devices` for the ledger. The web dashboard combines inventory, ARP and DHCP through a browser-session query. API keys receive the original ledger shape even with `?overview=1`. The browser remembers its own filters. Device status still comes from ping and the maintenance flag. A DHCP lease alone does not establish reachability.
+
+## v2.21.4 — Verify your installation after updates
+
+The update result keeps its existing status, timestamp, message and log fields. Display the message as text. Its wording can change. No route, capability, iOS payload or registrar field has changed. API version 1.2 remains current.
 
 ## v2.21.3 — Smaller server installations
 
