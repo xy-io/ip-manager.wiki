@@ -25,12 +25,7 @@ bash scripts/test-deployment.sh
 
 In **v2.24.0**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
-```bash
-cd /opt/ip-manager
-npm test
-```
-
-They need no running server and no database — an overridable `DB_PATH` points them at a throwaway file.
+Run these tests in the full developer checkout described above. They need no running server and no database — an overridable `DB_PATH` points them at a throwaway file.
 
 | Module | What is checked |
 |---|---|
