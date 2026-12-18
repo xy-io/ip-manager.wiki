@@ -110,3 +110,7 @@ If you want to access IP Manager via a hostname (e.g. `ipmanager.home.lab`) rath
 ## Installation checks from v2.21.4
 
 After installation, run `bash /opt/ip-manager/scripts/update.sh --check` as root. The report includes the active runtime, checkout and disk use. See [Updating](Updating).
+
+## Browser updates from v2.21.5
+
+Open **Settings → Updates** on a standard systemd installation. For browser prerequisites and first-upgrade instructions see [Updating](Updating).

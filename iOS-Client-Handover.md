@@ -1,6 +1,6 @@
 # iOS client handover
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.21.4**, written for whoever is building the iOS app.
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.21.5**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -15,7 +15,7 @@ GET /api/capabilities
 ```json
 {
   "apiVersion": "1.2",
-  "serverVersion": "2.21.4",
+  "serverVersion": "2.21.5",
   "capabilities": {
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -310,6 +310,12 @@ The web session uses GET and PUT /api/ips?sync=1 with a revision, data and netwo
 ## v2.19.0 — All devices and dashboard filters
 
 No native update is required for API 1.2. Continue calling `GET /api/watch/devices` for the ledger. The web dashboard combines inventory, ARP and DHCP through a browser-session query. API keys receive the original ledger shape even with `?overview=1`. The browser remembers its own filters. Device status still comes from ping and the maintenance flag. A DHCP lease alone does not establish reachability.
+
+## v2.21.5 — Browser updates that survive a restart
+
+The browser uses the existing session-only update routes. POST `/api/update/start` accepts the displayed target (for example `{"target":"v2.21.6"}`) after a release check. An accepted request returns a job ID in `job.id`. HTTP 409 signals a conflict or failed prerequisite and 503 signals a launch or storage problem. GET `/api/update/result?job=1` returns `runningVersion` and `job` (null before the first web job). Job statuses are `running`, `success`, `failed`, `interrupted` and `rolledback`. A job includes its ID, starting version, target, stage number, timestamps, message and approved events. The unqualified result and compatibility stream remain available. The auth status response includes an X-IP-Manager-Version header.
+
+Session expiry still requires sign-in. API keys cannot run or monitor updates. The iOS client keeps the same payloads, capabilities and API version 1.2.
 
 ## v2.21.4 — Verify your installation after updates
 

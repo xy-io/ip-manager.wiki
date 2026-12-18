@@ -204,3 +204,7 @@ The quickest way to gather all of this is **Settings → Support → Download su
 ## Installation checks from v2.21.4
 
 If the reported release changed but the process still uses Node 20, follow [Updating](Updating) to check the actual runtime and repair an outdated shortcut. Preserve custom service files and local edits.
+
+## Browser updates from v2.21.5
+
+If a legacy progress bar stays one-third full, it may be waiting for its first event. Reload and check the installed version. From v2.21.5 a web job continues independently. Sign in after restart and open **Settings → Updates → View update log**. Review [recovery instructions](Updating) before attempting a second update.

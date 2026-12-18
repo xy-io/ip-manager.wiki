@@ -106,3 +106,7 @@ For v2.21.2 and later, exercise all four registrars with synthetic credentials a
 ## Installation checks from v2.21.4
 
 Run the deployment tests. On a test installation, use the previous release to pull the candidate and run the new script with `--check`. Verify the service executable and installation size. Confirm shortcut repair preserves the previous file and a second repair makes no change.
+
+## Browser updates from v2.21.5
+
+Verify the first upgrade using the previously installed code. Test a later simulated release with the new browser, including a lost response, reconnection, session expiry and duplicate requests. Verify the previous version before labelling a rollback successful. Exercise a separate systemd unit with the fixture updater.

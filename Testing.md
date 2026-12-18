@@ -15,7 +15,7 @@ bash scripts/test-deployment.sh
 ```
 
 
-In **v2.21.4**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
+In **v2.21.5**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
 ```bash
 cd /opt/ip-manager
@@ -186,6 +186,10 @@ For v2.21.1 and later, cancel a selection, confirm individual and bulk links, an
 
 For v2.21.2 and later, exercise all four registrars with synthetic credentials and overlapping lists. Verify independent sync and disconnect, pagination, incomplete responses, invalid credentials and preservation of existing Cloudflare links. Check the public lookup explanation and source filters. Run native list and refresh against all four sources. Record whether provider checks used fixtures or live accounts.
 
-## Installation checks from v2.21.4
+## Installation checks from v2.21.5
 
 Run `bash scripts/test-deployment.sh` after staging the candidate. It uses local Git repositories, simulated systemd and fixture data. Check runtime mismatch rollback, stale shortcut backup, symlink refusal, repeated repair, missing cleanup and both update modes.
+
+## Browser updates from v2.21.5
+
+Run `bash scripts/test-update-worker.sh` for detached progress and `bash scripts/test-deployment.sh` for rollback. Release CI launches the worker under systemd as an unprivileged user with a fixture script. Rehearse the legacy v2.18.0 and v2.21.4 paths, then use a simulated next release to check duplicate starts, lost connections, closed tabs, expired sessions, verified success and failed recovery.

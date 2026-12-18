@@ -33,7 +33,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.2",
-  "serverVersion": "2.21.4",
+  "serverVersion": "2.21.5",
   "capabilities": {
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -310,6 +310,12 @@ The web session uses GET and PUT /api/ips?sync=1 with a revision, data and netwo
 A signed-in web session can request `GET /api/watch/devices?overview=1`. The response contains `enabled` (Pi-hole lookup), `leases`, `leaseError`, `arp`, `scannedAt` and an optional `warning`. This reads the latest discovery results without starting a scan. See [All devices](All-Devices).
 
 API keys always receive the standard Network Watch ledger response, including when the query parameter is present. API version 1.2 and the capability flags are unchanged.
+
+## v2.21.5 — Browser updates that survive a restart
+
+The browser uses the existing session-only update routes. POST `/api/update/start` accepts the displayed target (for example `{"target":"v2.21.6"}`) after a release check. An accepted request returns a job ID in `job.id`. HTTP 409 signals a conflict or failed prerequisite and 503 signals a launch or storage problem. GET `/api/update/result?job=1` returns `runningVersion` and `job` (null before the first web job). Job statuses are `running`, `success`, `failed`, `interrupted` and `rolledback`. A job includes its ID, starting version, target, stage number, timestamps, message and approved events. The unqualified result and compatibility stream remain available. The auth status response includes an X-IP-Manager-Version header.
+
+Session expiry still requires sign-in. API keys cannot run or monitor updates. The iOS client keeps the same payloads, capabilities and API version 1.2.
 
 ## v2.21.4 — Verify your installation after updates
 

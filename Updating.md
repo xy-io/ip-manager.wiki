@@ -4,11 +4,15 @@ IP Manager can be updated via the **in-app GUI updater** or by running the **upd
 
 ---
 
-## Moving to v2.21.4
+## Moving to v2.21.5
+
+The previous updater performs this upgrade. From v2.21.4 use Settings → Updates or the terminal command below. If the older screen stays on Updating or Restarting, reload and sign in to check the installed version. Do not launch another update while the first could still be running. A standalone legacy shortcut can bypass the current script.
+
+### Terminal upgrade and recovery
 
 Keep a recent backup, including the SQLite database, its companion registrar key and credentials. Use a root shell on the server. An update briefly restarts IP Manager.
 
-1. On a standard v2.21.3 installation run `ip-manager-update`. If you have an older standalone shortcut or are unsure, run `bash /opt/ip-manager/scripts/update.sh` directly instead.
+1. On a standard installation run `ip-manager-update`. If you have an older standalone shortcut or are unsure, run `bash /opt/ip-manager/scripts/update.sh` directly instead.
 2. After a successful update run `bash /opt/ip-manager/scripts/update.sh --check`. The script that starts an upgrade keeps running until it exits. The first run from an older release may finish without the new summary.
 3. If only the shortcut fails, run `bash /opt/ip-manager/scripts/update.sh --repair-wrapper` and repeat the check. Repair saves an existing regular file alongside the shortcut and replaces it atomically. It refuses symlinks and does not restart the service. Review any custom launcher before replacing it.
 4. If upgrading from v2.21.2 or earlier left the default service on Node 20 or the checkout untrimmed, review local edits and service overrides first. On a standard installation run `bash /opt/ip-manager/scripts/update.sh` from the new release once and repeat the check. Stop on a failed update and review the error before retrying.
@@ -29,20 +33,23 @@ If the updater reports local edits, a custom service or a custom sparse checkout
 
 ## Check the current version
 
-The installed version is shown in **Settings → About**, and in the top of the Settings panel subtitle.
+Check the version in **Settings → Updates** after reloading and signing in.
 
 The latest available version is checked automatically and shown in the Settings panel with a **Update Available** banner when a newer release exists.
 
 ---
 
-## Method 1: In-app GUI update
+## Method 1: Browser update from v2.21.5
 
-1. Open **Settings**
-2. If an update is available, click **Update Now**
-3. A progress panel shows live output from the update process — fetching, building, restarting
-4. The app reloads automatically when the update is complete
+Preview a simulated future update in [light mode](https://ip-manager.app/screenshots/updates-light-215.png) or [dark mode](https://ip-manager.app/screenshots/updates-dark-215.png).
 
-> The GUI updater runs the same script as Method 2 under the hood. Progress is streamed live so you can see exactly what's happening.
+1. Back up the server. Open **Settings → Updates**, review the target and click **Update now** once. Use a standard systemd installation with the installed service permissions.
+2. The server checks compatibility, prepares recovery files, downloads the release, builds and installs packages, restarts the API and verifies the installation. The bar counts completed stages. The stages can take different amounts of time.
+3. Expand **View update log** for timestamped progress. Only selected events appear. The browser can close after the service accepts the request.
+4. After a network interruption, the page tries to reconnect. Monitoring pauses after 20 consecutive connection errors or 15 minutes of polling. **Check status** resumes monitoring without requesting another update.
+5. A service restart ends your browser session. Sign in again and reopen **Settings → Updates**. **Verified** means the requested version responded and passed the service, Node, checkout and shortcut checks. **Rolled back** confirms that the previous installation responded again. A separate error appears if recovery could not be confirmed.
+
+The server retains the latest web job in `server/.update-job.json`. The updater uses the transient unit `ip-manager-web-update.service`. The stored summary covers browser requests. For a terminal update, use the terminal result and the read-only check. If the machine itself reboots, verify the installation before retrying.
 
 ---
 
@@ -140,7 +147,7 @@ Older installs had Nginx configured with a 30-second proxy timeout, which could 
 
 **Update appears to hang in the GUI**
 - The update may still be running in the background — check via CLI: `journalctl -u ip-manager-api -f`
-- If it genuinely stalled, run `ip-manager-update` from the CLI instead
+- For a job started on v2.21.5 or later check `systemctl status ip-manager-web-update.service` and `journalctl -u ip-manager-web-update.service -n 50 --no-pager`. A completed transient unit may already have disappeared. Check the running installation before retrying. Never start a second updater just because the tab disconnected.
 
 **Service won't start after update**
 ```bash
