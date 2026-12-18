@@ -6,7 +6,7 @@ Before IP Manager can manage your network, you need to tell it about your subnet
 
 ## Opening Settings
 
-In v2.23.0, choose **Network**, check the live address allocation preview and select **Save changes**. The free card display switch takes effect immediately.
+In v2.24.0, choose **Network**, check the live address allocation preview and select **Save changes**. The free card display switch takes effect immediately.
 
 Click the **⚙️ Settings** icon in the top-right toolbar (desktop), or tap **Settings** in the mobile Tools menu.
 

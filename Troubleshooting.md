@@ -1,8 +1,10 @@
 # Troubleshooting
 
+**Schedule off** applies to ARP discovery. Check the separate service checks in Monitoring. **Known** means the device is in the inventory. Review the latest MAC before approving a suspicious device. [Discovery guide](Discovery).
+
 For v2.21.5 or later, use Settings → Updates or the terminal. On v2.21.4 and earlier, use the terminal with a current backup. After the first upgrade completes, run `bash /opt/ip-manager/scripts/update.sh --check`. If the runtime, checkout or shortcut is incomplete, run `bash /opt/ip-manager/scripts/update.sh` once using the new script, then repeat the check. Wait for any existing update to finish first.
 
-**v2.23.0** · If you still see the old Settings window, verify the installed version under Updates, reload the page and sign in again. On a narrow screen the section selector replaces the sidebar.
+**v2.24.0** · If you still see the old Settings window, verify the installed version under Updates, reload the page and sign in again. On a narrow screen the section selector replaces the sidebar.
 
 If ntfy accepts a test but the phone stays silent, check the exact server and topic, subscriber read permission, phone notification permissions and mute settings. If the provider rejects the test, check the publishing token and topic write permission.
 

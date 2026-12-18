@@ -1,6 +1,6 @@
 # Network Watch
 
-**v2.23.0** · Choose **Device history** for observations, **Watch settings** for configuration and **Device monitoring** for availability checks. On a phone these options are in the section menu.
+**v2.24.0** · Choose **Device history** for observations, **Watch settings** for configuration and **Device monitoring** for availability checks. On a phone these options are in the section menu.
 
 Added in **v2.11.0**. **Off by default.**
 
@@ -10,13 +10,9 @@ It is a separate job from managing an address list, so it gets a separate view. 
 
 ---
 
-## Phase 1: it watches, it does not warn
+## Optional alerts
 
-This release raises **no alerts and sends no notifications**.
-
-That is deliberate rather than unfinished. A monitoring feature that cries wolf gets muted, and a muted alert system is worse than none — it fails silently on the day it matters. So the ledger runs first, you see what it actually records on your network, and only then is it allowed to interrupt you. Alerting is phase 2.
-
----
+Use [Discovery and device trust](Discovery) to classify identities and configure optional ntfy alerts. Identity alerts require Network Watch. Existing installations start with the new alert rules off.
 
 ## Turning it on
 
@@ -26,7 +22,7 @@ An **Open Network Watch** button appears as soon as you tick the box — that is
 
 From then on it lives in the **Tools** menu, alongside Topology and mDNS Discovery. A dot appears on the Tools button when there are unrecognised devices; randomised phone MACs are left out of that count, so it only shows when something is genuinely worth checking.
 
-Populate it either by pressing **Scan now**, or by enabling the background sweep in **Settings → ARP & Presence**, which will feed the ledger on its own schedule.
+Populate it either by pressing **Scan now**, or by enabling the background sweep in **Settings → Discovery & Presence**, which will feed the ledger on its own schedule.
 
 ### If a scan finds nothing
 
@@ -143,9 +139,7 @@ Network Watch checks that, labels those devices for what they are, and leaves th
 
 On a test network with two phones and one genuinely unknown device, Network Watch reports **one** unrecognised device. A MAC-only tool reports three.
 
-This does mean a determined intruder could set a locally-administered MAC to be filed as a phone. That is a fair trade for phase 1, where nothing is being alerted on anyway, and phase 2's severity grading will use more than the address alone.
-
----
+A locally administered address can also belong to a virtual machine. Use the full Discovery review queue to inspect these addresses.
 
 ## Storage
 
@@ -204,13 +198,3 @@ A record of every device that has ever joined your network — including guests'
 | `DELETE` | `/api/watch/ledger` | write |
 
 `/devices` returns an empty list while the feature is off, and `/scan` returns `409`. See [API](API).
-
----
-
-## What comes next
-
-**Phase 2 — alerting.** Per-device expectations ("this NAS should always be reachable", "this range should be empty"), graded severity, a confirmation count before anything fires, and digest delivery so routine findings arrive as one summary rather than a stream.
-
-**Phase 3 — correlated incidents.** Using the [Topology](Topology) dependency graph so a failed switch produces *one* notification naming the affected devices, rather than one per device.
-
-See [the design document](https://github.com/xy-io/ip-manager/wiki/Network-Watch-Design) for the reasoning.

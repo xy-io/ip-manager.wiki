@@ -1,10 +1,19 @@
 # iOS client handover
 
-**v2.23.0** · The web redesign leaves API 1.3, key permissions, inventory conflict handling and monitoring payloads unchanged. Use the subnet grid as the product mark. Group controls under Network, Monitoring, Integrations and System where supported. Keep credential administration in the browser. No native app upgrade is required for this server release.
+### Native review workflow
 
-API version 1.3 is unchanged. Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
+Offer Review, Scans and Alerts in the native client. Group devices by the server status and distinguish guestUntil from an ordinary ignored decision. Use the review endpoint for approvals and the existing policy route for availability. Reload both after a write. A changed MAC deserves a separate detail screen. Keep ntfy setup, diagnostics and credentials on the web. On earlier versions use the existing monitoring snapshot. [Reference screens](Discovery).
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.23.0**, written for whoever is building the iOS app.
+**v2.24.0** adds API **1.4** and the `discoveryReview` capability. Keep supporting older servers by hiding the new actions when the flag is absent.
+
+- `GET /api/discovery/review` accepts a read key. Returns revision, devices, history, watch and baselineAt. Each device includes id, token, name, ip, managed, status, guestUntil (epoch milliseconds or null) and available MAC evidence. History includes at (ISO date), manual, ok, warning, count, added, changed and optional baseline. Only browser sessions receive rules, ntfy availability and delivery summaries.
+- `POST /api/discovery/review` requires write access. Send 1–100 unique items with the latest opaque id and token, status Trusted, Ignored, Guest or Reset and, for Guest, hours 4, 24 or 168. Example body `{"items":[{"id":"…","token":"…"}],"status":"Guest","hours":24}`. Success returns updated count. Never retry a 409 without refreshing and checking the changes. A suspicious row requires individual confirmation. Duplicate replies cannot be trusted. The batch is atomic.
+- `PUT /api/discovery/rules` requires a browser session. Send revision and the complete rules object with boolean baseline, excludePrivate, newDevice, changed, failed and expired. Success returns the next revision. Stale revisions return 409.
+- `GET /api/watch/status` also returns reviewCount. Existing ledger totals retain their old meaning. The existing presence configuration reports the enforced 15-minute minimum.
+
+Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
+
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.24.0**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -18,10 +27,10 @@ GET /api/capabilities
 
 ```json
 {
-  "apiVersion": "1.3",
-  "serverVersion": "2.23.0",
+  "apiVersion": "1.4",
+  "serverVersion": "2.24.0",
   "capabilities": {
-    "monitoring": true, "incidents": true,
+    "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
     "dns": true, "subnetBlocks": true, "proxmox": true,

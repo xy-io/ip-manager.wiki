@@ -44,3 +44,5 @@
 - [Changelog](https://github.com/xy-io/ip-manager/blob/main/CHANGELOG.md)
 
 - [Monitoring](Monitoring)
+
+- [Discovery and device trust](Discovery)

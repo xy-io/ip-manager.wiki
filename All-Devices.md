@@ -33,7 +33,7 @@ Click an IP or hostname to copy it. Return to **Inventory** to edit existing dev
 ## Why an address might be missing
 
 - **DHCP off** means Pi-hole lease lookup is disabled. A router's leases are available only if it supplies them through a configured source. Devices may still appear through ARP.
-- **No ARP scan available** means the server has no discovery results yet. Check the discovery schedule under **Settings → ARP & Presence**. The latest complete discovery snapshot is stored in the server database and survives restarts. A failed or incomplete scan leaves the previous snapshot marked stale. Results also become stale a minute after the configured interval, or after 61 minutes with scheduling off. Without a completed scan you may see partial or kernel cache results with a warning. The schedule runs from server startup or the last schedule change.
+- **No ARP scan available** means the server has no discovery results yet. Check the discovery schedule under **Settings → Discovery & Presence**. The latest complete discovery snapshot is stored in the server database and survives restarts. A failed or incomplete scan leaves the previous snapshot marked stale. Results also become stale a minute after the configured interval, or after 61 minutes with scheduling off. Without a completed scan you may see partial or kernel cache results with a warning. The schedule runs from server startup or the last schedule change.
 - **Filters** apply to both views. Managed, Online, Offline and Maintenance count managed devices only. Clear filters to include untracked observations.
 
 The browser remembers the inventory layout and filters. Use **Bulk Edit → Remove tags** to remove chosen tags from the selected entries. Other tags stay in place.

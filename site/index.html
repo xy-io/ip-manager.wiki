@@ -345,7 +345,7 @@
 
 <!-- WHAT'S NEW BANNER -->
 <div class="whats-new-bar">
-  <strong>v2.23.0</strong> — Search Settings and move between tools with familiar controls.
+  <strong>v2.24.0</strong> — Review new devices and trace the impact of an outage.
   <a href="#changelog">See what's new →</a>
 </div>
 
@@ -379,12 +379,12 @@
   <figure class="screenshot-wrap">
     <div class="screenshot-frame">
       <div class="ss-img active">
-        <img src="screenshots/dashboard-v2.20.png"
+        <img src="screenshots/dashboard-light-240.png"
              alt="IP Manager cards view with Offline and Maintenance filters, device status, network ranges and service tags"
-             width="1440" height="940" loading="eager">
+             width="1440" height="956" loading="eager">
       </div>
     </div>
-    <figcaption style="font-size:.875rem;color:var(--slate-300);margin-top:1rem;">Sample inventory with status filters and the All devices switch.</figcaption>
+    <figcaption style="font-size:.875rem;color:var(--slate-300);margin-top:1rem;">Sample inventory with device filters and the All devices switch. <a href="screenshots/dashboard-dark-240.png">View dark mode</a></figcaption>
   </figure>
 </section>
 
@@ -454,12 +454,12 @@
       <div class="feat-card">
         <div class="feat-icon green">👁</div>
         <h3>Service monitoring</h3>
-        <p>Check HTTP, ping, ports, DNS, certificates and heartbeats. See uptime history, silence reminders and suppress alerts from dependent services. Share selected results using public aliases.</p>
+        <p>Check HTTP, ping, ports, DNS, certificates and heartbeats. Simulate a parent outage, see uptime history, silence reminders and suppress alerts from dependent services. Share selected results using public aliases.</p>
       </div>
       <div class="feat-card">
         <div class="feat-icon green">👁</div>
         <h3>Network Watch</h3>
-        <p>Enable an optional view of device identities seen on your network. Review unrecognised devices and add them through a pre-filled edit form. Randomised MAC addresses are excluded from the unrecognised count. Use Monitoring to set device profiles and service alerts separately.</p>
+        <p>Review devices in batches, spot changed MAC addresses and set temporary guest periods. Optional ntfy alerts can start quietly after the first scan. <a href="screenshots/review-light-240.png">Light view</a> · <a href="screenshots/review-dark-240.png">Dark view</a></p>
       </div>
 
       <div class="feat-card">
@@ -471,7 +471,7 @@
       <div class="feat-card">
         <div class="feat-icon amber">🔔</div>
         <h3>Notifications &amp; Activity Log</h3>
-        <a href="screenshots/notifications-light-230.png">Light view</a> · <a href="screenshots/notifications-dark-230.png">Dark view</a>
+        <a href="screenshots/notifications-light-240.png">Light view</a> · <a href="screenshots/notifications-dark-240.png">Dark view</a>
         <p>Send application events to a saved monitoring destination or a separate ntfy or webhook URL. Consecutive-failure thresholds reduce transient ping alerts. Review the latest 500 activity events, including sign-ins and inventory changes.</p>
       </div>
 
@@ -509,7 +509,7 @@
       <div class="feat-card">
         <div class="feat-icon teal">🌐</div>
         <h3>Domain Tracker</h3>
-        <p>Check expiry and nameservers daily using public records. No login or token required. <a href="screenshots/domains-light-230.png">Light preview</a> · <a href="screenshots/domains-dark-230.png">Dark preview</a></p>
+        <p>Check expiry and nameservers daily using public records. No login or token required. <a href="screenshots/domains-light-240.png">Light preview</a> · <a href="screenshots/domains-dark-240.png">Dark preview</a></p>
       </div>
 
       <div class="feat-card">
@@ -725,14 +725,15 @@
 
       <div style="background:var(--slate-900);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:1.5rem;">
         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald);margin-bottom:.6rem">Latest release</div>
-        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.23.0</div>
-        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">A shared layout for settings and tools</div>
-        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Search 15 settings sections, preview address ranges and switch between tools in light or dark mode. On phones, use the section menu. Your IP cards stay the same. <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Settings">Settings guide</a> · <a style="color:var(--emerald)" href="screenshots/settings-light-230.png">Light</a> · <a style="color:var(--emerald)" href="screenshots/settings-dark-230.png">Dark</a> · <a style="color:var(--emerald)" href="screenshots/settings-mobile-230.png">Mobile</a></p>
+        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.24.0</div>
+        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Discovery, device trust and navigation</div>
+        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Review new identities, set guest periods and see recent scans. Preview outages and trace delivery attempts. Browser Back returns to your previous section. <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Discovery">Discovery guide</a> · <a style="color:var(--emerald)" href="screenshots/discovery-light-240.png">Light</a> · <a style="color:var(--emerald)" href="screenshots/discovery-dark-240.png">Dark</a> · <a style="color:var(--emerald)" href="screenshots/discovery-mobile-240.png">Mobile</a></p>
         <a href="https://github.com/xy-io/ip-manager/releases/latest" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none;">
           View release notes
           <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/><path d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/></svg>
         </a>
+        <p style="font-size:.83rem;margin-top:1rem;"><a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/blob/main/ROADMAP.md">Product roadmap</a> · <a style="color:var(--emerald)" href="IP_Manager_Roadmap.docx">Download Word version</a></p>
       </div>
 
       <div style="background:var(--slate-900);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;">
@@ -741,11 +742,11 @@
           <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;">
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.22.1</strong> — Notifications in one place</span>
+              <span><strong style="color:#e2e8f0">v2.23.0</strong> — A shared layout for settings and tools</span>
             </li>
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.22.0</strong> — Device and service monitoring</span>
+              <span><strong style="color:#e2e8f0">v2.22.1</strong> — Notifications in one place</span>
             </li>
           </ul>
         </div>
@@ -836,7 +837,7 @@
 </section>
 
 <footer>
-  <p>IP Manager v2.23.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
+  <p>IP Manager v2.24.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
   <p><a href="privacy.html" style="color:#6ee7b7">iPhone &amp; iPad app privacy policy</a></p>
 </footer>
 

@@ -1,6 +1,8 @@
 # Notifications
 
-In **v2.23.0**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
+Under **Discovery & delivery**, configure optional ntfy alerts for new identities, MAC changes, guest expiry and failed scans. These are separate from incident quiet hours. The last 100 saved-provider attempts include the time, kind, category and result. No message bodies or credentials appear in this history. Separate URLs are excluded. Provider acceptance cannot confirm phone receipt.
+
+In **v2.24.0**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
 
 ## Set up a destination
 

@@ -1,6 +1,11 @@
 # API
 
-**v2.23.0** · No API change. The web interface uses the existing API version 1.3. The following notification controls still require a browser session.
+**v2.24.0** adds API **1.4** and the `discoveryReview` capability. Keep supporting older servers by hiding the new actions when the flag is absent.
+
+- `GET /api/discovery/review` accepts a read key. Returns revision, devices, history, watch and baselineAt. Each device includes id, token, name, ip, managed, status, guestUntil (epoch milliseconds or null) and available MAC evidence. History includes at (ISO date), manual, ok, warning, count, added, changed and optional baseline. Only browser sessions receive rules, ntfy availability and delivery summaries.
+- `POST /api/discovery/review` requires write access. Send 1–100 unique items with the latest opaque id and token, status Trusted, Ignored, Guest or Reset and, for Guest, hours 4, 24 or 168. Example body `{"items":[{"id":"…","token":"…"}],"status":"Guest","hours":24}`. Success returns updated count. Never retry a 409 without refreshing and checking the changes. A suspicious row requires individual confirmation. Duplicate replies cannot be trusted. The batch is atomic.
+- `PUT /api/discovery/rules` requires a browser session. Send revision and the complete rules object with boolean baseline, excludePrivate, newDevice, changed, failed and expired. Success returns the next revision. Stale revisions return 409.
+- `GET /api/watch/status` also returns reviewCount. Existing ledger totals retain their old meaning. The existing presence configuration reports the enforced 15-minute minimum.
 
 Session-only GET `/api/notifications/config` returns config, catalogue and destinations. The ntfy summary includes server, topic and hasToken. Treat the topic as sensitive. POST accepts `provider` by saved kind or an empty string to use the separate URL. A referenced provider cannot be disconnected (409). POST `/api/notifications/test` checks the saved route even if disabled and returns 502 on rejection. Provider PUT accepts an optional name up to 60 characters. Use reuse for rule-only edits.
 
@@ -36,10 +41,10 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 
 ```json
 {
-  "apiVersion": "1.3",
-  "serverVersion": "2.23.0",
+  "apiVersion": "1.4",
+  "serverVersion": "2.24.0",
   "capabilities": {
-    "monitoring": true, "incidents": true,
+    "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
     "dns": true, "subnetBlocks": true, "proxmox": true,
@@ -50,7 +55,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 }
 ```
 
-`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.3** as of v2.22.0.
+`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.4** as of v2.24.0.
 
 **Test `capabilities`, not `apiVersion` or the server version.** A capability flag answers the only question a client actually has — "can I call this?" — and stays correct when a feature is present but switched off (`networkWatch` is `true` on any server that has the endpoints; whether the user enabled it is answered by `GET /api/watch/status`).
 

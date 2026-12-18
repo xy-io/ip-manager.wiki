@@ -1,8 +1,10 @@
 # Settings
 
-From **v2.23.0**, open the gear on the dashboard or choose **Tools → Settings** on mobile. Search the desktop sidebar by section or keyword. For example, search for **ntfy** to find Notifications. On narrow screens use the menu at the top. The moon or sun switches theme. Choose **Dashboard** to return to your IP cards.
+**Domain Registrars** opens connected accounts directly. Use **Back to Settings** to return to the previous section. Browser Back and Forward restore workspace sections. Use **Discovery & Presence** for scheduling and [Discovery](Discovery) for reviewing results.
 
-[Light view](https://ip-manager.app/screenshots/settings-light-230.png) · [Dark view](https://ip-manager.app/screenshots/settings-dark-230.png) · [Phone layout](https://ip-manager.app/screenshots/settings-mobile-230.png)
+From **v2.24.0**, open the gear on the dashboard or choose **Tools → Settings** on mobile. Search the desktop sidebar by section or keyword. For example, search for **ntfy** to find Notifications. On narrow screens use the menu at the top. The moon or sun switches theme. Choose **Dashboard** to return to your IP cards.
+
+[Light view](https://ip-manager.app/screenshots/settings-light-240.png) · [Dark view](https://ip-manager.app/screenshots/settings-dark-240.png) · [Phone layout](https://ip-manager.app/screenshots/settings-mobile-240.png)
 
 ## Find a control
 
@@ -11,7 +13,7 @@ From **v2.23.0**, open the gear on the dashboard or choose **Tools → Settings*
 | Network | [Network](Network-Configuration) | Edit the name, subnet, DHCP pool, static range and reservations. Review the range sizes before saving. |
 | | DNS | Choose a resolver per network and check cached names. |
 | | Locations & Tags | Rename or remove labels across your inventory. |
-| | ARP & Presence | Configure last-seen tracking and discovery scans. |
+| | Discovery & Presence | Configure last-seen tracking and discovery scans. |
 | Monitoring | [Network Watch](Network-Watch) | Enable discovery history and open the device ledger. |
 | | [Notifications](Notifications) | Configure destinations, incident delivery rules and application events. |
 | | [Activity](Activity-Log) | Review changes and sign-ins. |

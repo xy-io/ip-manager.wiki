@@ -1,6 +1,8 @@
 # Monitoring
 
-**v2.23.0** · The sidebar and mobile menu follow the [Settings](Settings) layout. Use Dashboard to exit. Notifications uses the same destinations and controls from either entry point.
+Choose **Device trust** for the [review queue](Discovery) and **Dependencies** to simulate an outage. Only changing a service parent in the editor changes live grouping.
+
+**v2.24.0** · The sidebar and mobile menu follow the [Settings](Settings) layout. Use Dashboard to exit. Notifications uses the same destinations and controls from either entry point.
 
 Use the destination selector for incident rules and **Application events** for independent alerts such as backup failures. Choose a saved provider there to share its credentials.
 
