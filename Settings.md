@@ -1,8 +1,10 @@
 # Settings
 
-**Domain Registrars** opens connected accounts directly. Use **Back to Settings** to return to the previous section. Browser Back and Forward restore workspace sections. Use **Discovery & Presence** for scheduling and [Discovery](Discovery) for reviewing results.
+Registrar settings · [Light](https://ip-manager.app/screenshots/registrar-light-250.png) · [Dark](https://ip-manager.app/screenshots/registrar-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/registrar-mobile-250.png)
 
-From **v2.24.0**, open the gear on the dashboard or choose **Tools → Settings** on mobile. Search the desktop sidebar by section or keyword. For example, search for **ntfy** to find Notifications. On narrow screens use the menu at the top. The moon or sun switches theme. Choose **Dashboard** to return to your IP cards.
+**Settings → Domain Registrars** keeps the Settings sidebar or mobile menu. **Domain Tracker → Registrar settings** keeps the Domains menu. Both edit the same accounts. Browser Back returns to the previous section.
+
+Open the gear on the dashboard or choose **Tools → Settings** on mobile. Search the desktop sidebar by section or keyword. For example, search for **ntfy** to find Notifications. On narrow screens use the menu at the top. The moon or sun switches theme. Choose **Dashboard** to return to your IP cards.
 
 [Light view](https://ip-manager.app/screenshots/settings-light-240.png) · [Dark view](https://ip-manager.app/screenshots/settings-dark-240.png) · [Phone layout](https://ip-manager.app/screenshots/settings-mobile-240.png)
 

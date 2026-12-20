@@ -1,5 +1,15 @@
 # Discovery and device trust
 
+Suggested matches · [Light](https://ip-manager.app/screenshots/matches-light-250.png) · [Dark](https://ip-manager.app/screenshots/matches-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/matches-mobile-250.png)
+
+## Reviewing devices in v2.25.0
+
+Expand **Discovery setup** to check Network Watch, review alerts, record a baseline and choose a schedule. The countdown uses the next scan time reported by the server. Existing schedules are unchanged.
+
+In **Device trust → Known**, choose **Suggested** for unique matches between a recorded MAC and a recent scan. Check the names and addresses before confirming. Private addresses and conflicting identities are excluded from suggestions. **Stale** shows entries last seen over 30 days ago and excludes unknown dates. **Private** can include phones, VMs and other devices using locally administered addresses. No device is automatically approved or removed.
+
+[Setup](https://ip-manager.app/screenshots/setup-light-250.png) · [Review](https://ip-manager.app/screenshots/matches-dark-250.png)
+
 Open **Tools → Discovery & device trust** or click the scan status above the dashboard. Try the [light](https://ip-manager.app/screenshots/discovery-light-240.png), [dark](https://ip-manager.app/screenshots/discovery-dark-240.png) or [mobile](https://ip-manager.app/screenshots/discovery-mobile-240.png) view.
 
 ## Start with a quiet baseline

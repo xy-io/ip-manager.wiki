@@ -1,5 +1,13 @@
 # API
 
+## v2.25.0 fields
+
+API 1.4 retains the same routes and capability flags. Treat all additional fields as optional. Keep the original revision when saving and reload on HTTP 409.
+
+- Service create and update accept slowMs (0 disables warnings, maximum 600000) and windows (up to 20 objects with start and end ISO timestamps and weekly boolean). In the monitoring snapshot, slow and scheduledMaintenance are flags. A slow success keeps state up. An incident may have slow set. History adds meanMs, nullable.
+- Discovery review may include lastSeen and random for managed devices. Do not infer trust from a match. Continue to send id and token for each selected row.
+- Browser-only provider rule fields include delay in seconds (0, 60, 120 or 300), criticalNow, group, hideIP, format (compact, standard or detailed), appUrl (optional HTTPS base URL), reportTime (HH:MM server time) and sections (availability, incidents, discovery, renewals). Use reuse to retain stored credentials. API keys do not receive provider configuration.
+
 **v2.24.0** adds API **1.4** and the `discoveryReview` capability. Keep supporting older servers by hiding the new actions when the flag is absent.
 
 - `GET /api/discovery/review` accepts a read key. Returns revision, devices, history, watch and baselineAt. Each device includes id, token, name, ip, managed, status, guestUntil (epoch milliseconds or null) and available MAC evidence. History includes at (ISO date), manual, ok, warning, count, added, changed and optional baseline. Only browser sessions receive rules, ntfy availability and delivery summaries.
@@ -42,7 +50,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.4",
-  "serverVersion": "2.24.0",
+  "serverVersion": "2.25.0",
   "capabilities": {
     "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,

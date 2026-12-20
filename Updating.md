@@ -1,10 +1,14 @@
 # Updating
 
-Updating to v2.24.0 keeps existing trust choices. No new alert types or scan schedules are switched on automatically. Older intervals below 15 minutes are displayed at the actual minimum.
+## Moving to v2.25.0
+
+Back up your installation first. Existing destinations retain immediate alerts. To delay them, open **Notifications → Destinations** and save the delay for each provider. The server keeps stored credentials. No new monitor, schedule or trust decision is created on upgrade.
+
+Updating to v2.25.0 keeps existing trust choices. No new alert types or scan schedules are switched on automatically. Older intervals below 15 minutes are displayed at the actual minimum.
 
 For v2.21.5 or later, use Settings → Updates or the terminal. On v2.21.4 and earlier, use the terminal with a current backup. After the first upgrade completes, run `bash /opt/ip-manager/scripts/update.sh --check`. If the runtime, checkout or shortcut is incomplete, run `bash /opt/ip-manager/scripts/update.sh` once using the new script, then repeat the check. Wait for any existing update to finish first.
 
-**v2.24.0** · Open [Settings](Settings) and choose Updates. The latest three releases appear alongside the update controls on wide screens. Open the full GitHub release history for older versions.
+**v2.25.0** · Open [Settings](Settings) and choose Updates. The latest three releases appear alongside the update controls on wide screens. Open the full GitHub release history for older versions.
 
 No notification migration step is required. After updating, check the selected destination and event toggles before sending a test.
 

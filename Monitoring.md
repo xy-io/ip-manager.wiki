@@ -1,8 +1,20 @@
 # Monitoring
 
+Check settings · [Light](https://ip-manager.app/screenshots/profile-light-250.png) · [Dark](https://ip-manager.app/screenshots/profile-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/profile-mobile-250.png)
+
+## Check profiles and maintenance
+
+In **Service editor**, choose Sensitive (30 seconds, two failures), Standard (60 seconds, three) or Tolerant (120 seconds, five). Adjust values before saving. A successful check above the optional response threshold counts as available. Repeated slow results can open an incident. Heartbeats have no latency threshold.
+
+Expand **Maintenance windows**, enter local start and end times, choose weekly repetition if needed, then **Add window** and **Save monitor**. Weekly windows repeat every seven days in UTC. Local times may shift when the clocks change. During maintenance the server keeps checking and recording results but pauses incident notifications. Remove a window and save to cancel it.
+
+Review **Service history** for availability and mean response over the selected period. Incident duration starts at the failure threshold. See [notification settings](Notifications) for delivery rules.
+
+Service history · [Light](https://ip-manager.app/screenshots/health-light-250.png) · [Dark](https://ip-manager.app/screenshots/health-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/health-mobile-250.png)
+
 Choose **Device trust** for the [review queue](Discovery) and **Dependencies** to simulate an outage. Only changing a service parent in the editor changes live grouping.
 
-**v2.24.0** · The sidebar and mobile menu follow the [Settings](Settings) layout. Use Dashboard to exit. Notifications uses the same destinations and controls from either entry point.
+**v2.25.0** · The sidebar and mobile menu follow the [Settings](Settings) layout. Use Dashboard to exit. Notifications uses the same destinations and controls from either entry point.
 
 Use the destination selector for incident rules and **Application events** for independent alerts such as backup failures. Choose a saved provider there to share its credentials.
 
@@ -31,7 +43,7 @@ Choose 30 seconds to 24 hours and 1–20 consecutive failures. The server schedu
 
 1. Under **Monitoring → Notifications**, choose **ntfy** and either **Self-hosted** or **ntfy.sh**.
 2. For self-hosting, enter an HTTPS server address without the topic. Enter a private topic and its publish token where required. Subscribe to the same topic in your ntfy client. A public topic can expose alert contents.
-3. Choose all incidents, critical checks or recoveries. Set reminder minutes, recovery messages, quiet hours and critical exceptions. The optional 08:00 digest and quiet hours use server local time.
+3. Choose all incidents, critical checks or recoveries. Set reminder minutes, recovery messages, quiet hours and critical exceptions. The daily report defaults to 08:00. Report time and quiet hours follow the server clock.
 4. Save and send a test. An accepted test means the provider accepted the request. Check the receiving device as well. Native IP Manager push is separate.
 
 One destination per provider is supported. Other options are Gotify, Pushover, Telegram, Discord, webhook, SMTP with TLS on port 465 and Home Assistant notify. Each destination has its own rules. The webhook posts JSON with message and urgent fields. Delivery is best effort. Check the last result when troubleshooting.

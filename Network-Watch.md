@@ -1,6 +1,6 @@
 # Network Watch
 
-**v2.24.0** · Choose **Device history** for observations, **Watch settings** for configuration and **Device monitoring** for availability checks. On a phone these options are in the section menu.
+**v2.25.0** · Choose **Device history** for observations, **Watch settings** for configuration and **Device monitoring** for availability checks. On a phone these options are in the section menu.
 
 Added in **v2.11.0**. **Off by default.**
 

@@ -1,5 +1,15 @@
 # iOS client handover
 
+## v2.25.0 fields
+
+API 1.4 retains the same routes and capability flags. Treat all additional fields as optional. Keep the original revision when saving and reload on HTTP 409.
+
+- Service create and update accept slowMs (0 disables warnings, maximum 600000) and windows (up to 20 objects with start and end ISO timestamps and weekly boolean). In the monitoring snapshot, slow and scheduledMaintenance are flags. A slow success keeps state up. An incident may have slow set. History adds meanMs, nullable.
+- Discovery review may include lastSeen and random for managed devices. Do not infer trust from a match. Continue to send id and token for each selected row.
+- Browser-only provider rule fields include delay in seconds (0, 60, 120 or 300), criticalNow, group, hideIP, format (compact, standard or detailed), appUrl (optional HTTPS base URL), reportTime (HH:MM server time) and sections (availability, incidents, discovery, renewals). Use reuse to retain stored credentials. API keys do not receive provider configuration.
+
+For the iOS team, show a slow response separately from availability and display maintenance in the device time zone. Keep provider editing in the browser. A notification link opens the web incident. Avoid a duplicate local push for the same server incident. The Notification Centre and multi-user accounts are planned for v2.26.0.
+
 ### Native review workflow
 
 Offer Review, Scans and Alerts in the native client. Group devices by the server status and distinguish guestUntil from an ordinary ignored decision. Use the review endpoint for approvals and the existing policy route for availability. Reload both after a write. A changed MAC deserves a separate detail screen. Keep ntfy setup, diagnostics and credentials on the web. On earlier versions use the existing monitoring snapshot. [Reference screens](Discovery).
@@ -13,7 +23,7 @@ Offer Review, Scans and Alerts in the native client. Group devices by the server
 
 Keep provider setup, app event settings and subscription details in the signed-in browser. API-key clients should use the redacted monitoring snapshot. A provider accepting a message does not confirm phone delivery. ntfy subscriptions are separate from native push.
 
-Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.24.0**, written for whoever is building the iOS app.
+Everything the server gained between **v2.3.0** (the last release shaped specifically for a native client) and **v2.25.0**, written for whoever is building the iOS app.
 
 The native app is developed separately and is not planned here. This page exists so that work does not have to reverse-engineer the server.
 
@@ -28,7 +38,7 @@ GET /api/capabilities
 ```json
 {
   "apiVersion": "1.4",
-  "serverVersion": "2.24.0",
+  "serverVersion": "2.25.0",
   "capabilities": {
     "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,

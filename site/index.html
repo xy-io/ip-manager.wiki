@@ -345,7 +345,7 @@
 
 <!-- WHAT'S NEW BANNER -->
 <div class="whats-new-bar">
-  <strong>v2.24.0</strong> — Review new devices and trace the impact of an outage.
+  <strong>v2.25.0</strong> — Choose how long a service must be down before you get an alert.
   <a href="#changelog">See what's new →</a>
 </div>
 
@@ -459,7 +459,7 @@
       <div class="feat-card">
         <div class="feat-icon green">👁</div>
         <h3>Network Watch</h3>
-        <p>Review devices in batches, spot changed MAC addresses and set temporary guest periods. Optional ntfy alerts can start quietly after the first scan. <a href="screenshots/review-light-240.png">Light view</a> · <a href="screenshots/review-dark-240.png">Dark view</a></p>
+        <p>Follow the first scan setup, review matching MAC addresses and find devices last seen over 30 days ago. <a href="screenshots/review-light-240.png">Light view</a> · <a href="screenshots/review-dark-240.png">Dark view</a></p>
       </div>
 
       <div class="feat-card">
@@ -470,9 +470,9 @@
 
       <div class="feat-card">
         <div class="feat-icon amber">🔔</div>
-        <h3>Notifications &amp; Activity Log</h3>
-        <a href="screenshots/notifications-light-240.png">Light view</a> · <a href="screenshots/notifications-dark-240.png">Dark view</a>
-        <p>Send application events to a saved monitoring destination or a separate ntfy or webhook URL. Consecutive-failure thresholds reduce transient ping alerts. Review the latest 500 activity events, including sign-ins and inventory changes.</p>
+        <h3>Service alerts and daily reports</h3>
+        <a href="screenshots/messages-light-250.png">Light view</a> · <a href="screenshots/messages-dark-250.png">Dark view</a>
+        <p>Choose when you want an outage alert. Preview ntfy messages, group repeated failures and include the duration in recovery messages. Schedule a daily report with the checks and renewals you want to see.</p>
       </div>
 
       <div class="feat-card">
@@ -509,7 +509,7 @@
       <div class="feat-card">
         <div class="feat-icon teal">🌐</div>
         <h3>Domain Tracker</h3>
-        <p>Check expiry and nameservers daily using public records. No login or token required. <a href="screenshots/domains-light-240.png">Light preview</a> · <a href="screenshots/domains-dark-240.png">Dark preview</a></p>
+        <p>Track domains manually or connect your registrar. Manage the same account from Settings or Domain Tracker. <a href="screenshots/registrar-light-250.png">Light preview</a> · <a href="screenshots/registrar-dark-250.png">Dark preview</a></p>
       </div>
 
       <div class="feat-card">
@@ -725,9 +725,9 @@
 
       <div style="background:var(--slate-900);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:1.5rem;">
         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald);margin-bottom:.6rem">Latest release</div>
-        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.24.0</div>
-        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Discovery, device trust and navigation</div>
-        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Review new identities, set guest periods and see recent scans. Preview outages and trace delivery attempts. Browser Back returns to your previous section. <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Discovery">Discovery guide</a> · <a style="color:var(--emerald)" href="screenshots/discovery-light-240.png">Light</a> · <a style="color:var(--emerald)" href="screenshots/discovery-dark-240.png">Dark</a> · <a style="color:var(--emerald)" href="screenshots/discovery-mobile-240.png">Mobile</a></p>
+        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.25.0</div>
+        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Alert delays and scheduled maintenance</div>
+        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Set alert delays, check response times and pause alerts during maintenance. Review matching and stale devices. Registrar settings stay in the menu you opened them from. <a href="screenshots/health-light-250.png">Service history</a> · <a href="screenshots/profile-dark-250.png">Maintenance</a> · <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Discovery">Discovery guide</a> · <a style="color:var(--emerald)" href="screenshots/setup-light-250.png">Light</a> · <a style="color:var(--emerald)" href="screenshots/setup-dark-250.png">Dark</a> · <a style="color:var(--emerald)" href="screenshots/setup-mobile-250.png">Mobile</a></p>
         <a href="https://github.com/xy-io/ip-manager/releases/latest" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none;">
           View release notes
@@ -742,11 +742,11 @@
           <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;">
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.23.0</strong> — A shared layout for settings and tools</span>
+              <span><strong style="color:#e2e8f0">v2.24.0</strong> — Discovery, device trust and navigation</span>
             </li>
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.22.1</strong> — Notifications in one place</span>
+              <span><strong style="color:#e2e8f0">v2.23.0</strong> — A shared layout for settings and tools</span>
             </li>
           </ul>
         </div>
@@ -837,7 +837,7 @@
 </section>
 
 <footer>
-  <p>IP Manager v2.24.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
+  <p>IP Manager v2.25.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
   <p><a href="privacy.html" style="color:#6ee7b7">iPhone &amp; iPad app privacy policy</a></p>
 </footer>
 

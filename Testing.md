@@ -1,10 +1,14 @@
 # Testing
 
-The v2.24.0 upgrade matrix covers terminal upgrades from v2.18.0, v2.18.1, v2.19.0, v2.20.0, v2.21.0 through v2.21.5, v2.22.0, v2.22.1 and v2.23.0. Exercise the web updater from v2.21.5, v2.22.0, v2.22.1 and v2.23.0. Include a failed launch, duplicate request, offline reconnect, reload, expired session and installed-version verification.
+## v2.25.0 notification checks
 
-For v2.24.0, exercise both registrar return paths, browser history and unsaved drafts. Test identity changes during bulk review, guest expiration, private MAC filtering, quiet baseline, failed scans, redacted API responses, dependency simulations and phone-width layouts. Use synthetic records and stub delivery providers.
+Use a disposable database and stub transports. For the web upgrade tests, substitute the GitHub release response and systemd process management locally, then run the Linux worker test on the release runner. Exercise immediate and delayed alerts, brief failures, per-provider acceptance, rejected delivery, parent outages, grouped drops, critical overrides, quiet hours and recovery-only routing. Verify optional fields decode in the iOS project. Test one-off and weekly maintenance boundaries, retention of probe history and stale edits. Check both registrar menus and Back on desktop and phone.
 
-**v2.24.0** · Exercise all 15 Settings sections, both themes, mobile navigation, keyboard dismissal, save failures and draft cancellation. Compare IP cards against the previous release. Run the iOS simulator against a disposable server and check the API key boundary.
+The v2.25.0 upgrade matrix covers terminal upgrades from v2.18.0, v2.18.1, v2.19.0, v2.20.0, v2.21.0 through v2.21.5, v2.22.0, v2.22.1, v2.23.0 and v2.24.0. Exercise the web updater from v2.21.5, v2.22.0, v2.22.1, v2.23.0 and v2.24.0. Include a failed launch, duplicate request, offline reconnect, reload, expired session and installed-version verification.
+
+For v2.25.0, exercise both registrar return paths, browser history and unsaved drafts. Test identity changes during bulk review, guest expiration, private MAC filtering, quiet baseline, failed scans, redacted API responses, dependency simulations and phone-width layouts. Use synthetic records and stub delivery providers.
+
+**v2.25.0** · Exercise all 15 Settings sections, both themes, mobile navigation, keyboard dismissal, save failures and draft cancellation. Compare IP cards against the previous release. Run the iOS simulator against a disposable server and check the API key boundary.
 
 Check both entry points, mobile width and both themes. Verify a rule edit preserves credentials, a failed test reports failure, and a shared destination cannot be disconnected until events switch away. Test with disposable data and a stub provider. Verify session restrictions, stale revisions, mixed monitor failures, maintenance and public redaction with disposable data. Use stub destinations for delivery tests.
 
@@ -23,7 +27,7 @@ bash scripts/test-deployment.sh
 ```
 
 
-In **v2.24.0**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
+In **v2.25.0**, `npm test` covers registrar pagination, credential encryption, manual entry preservation, server logic, dashboard behaviour, maintenance expiry and release documentation. Node's built-in test runner is used, so there is no framework and no extra dependency.
 
 Run these tests in the full developer checkout described above. They need no running server and no database — an overridable `DB_PATH` points them at a throwaway file.
 

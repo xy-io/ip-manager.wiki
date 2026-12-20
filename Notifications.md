@@ -1,8 +1,22 @@
 # Notifications
 
+Delivery rules · [Light](https://ip-manager.app/screenshots/alerts-light-250.png) · [Dark](https://ip-manager.app/screenshots/alerts-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/alerts-mobile-250.png)
+
+## Service alerts in v2.25.0
+
+Under **Destinations**, choose a provider and expand **Message preview**. Try the one-minute camera example with **Immediately**, then **2 min**. Use **Save changes** to apply the rule. The preview does not contact your provider. **Send test notification** sends a real message.
+
+- Existing destinations start with no delay. A new destination in the web editor starts at two minutes. Delay starts when the failure threshold is reached. The first failing check at or after the delay sends the alert. A recovery before then stays in history.
+- Critical monitors can bypass the delay. Quiet hours have their own critical override. Reminders start after the first alert. A recovery normally goes only to a destination that accepted the outage. The **Recovery only** route deliberately sends just the recovery for incidents that reach the delay.
+- **Group repeated outages** combines frequent interruptions from the third incident in ten minutes for a non-critical service. A parent outage also suppresses dependent alerts when the parent is marked down.
+- Compact messages omit the address. Standard adds it when allowed. Detailed adds check type, UTC time and response time where available. Addresses are hidden by default. Names and the optional HTTPS link may still identify equipment. Use the URL of your IP Manager installation without credentials. The incident opens after sign-in.
+- Choose daily report sections and a time on the server clock. Reports have their own schedule. Provider acceptance cannot confirm delivery to a phone.
+
+[Light view](https://ip-manager.app/screenshots/messages-light-250.png) · [Dark view](https://ip-manager.app/screenshots/messages-dark-250.png) · [Phone](https://ip-manager.app/screenshots/messages-mobile-250.png)
+
 Under **Discovery & delivery**, configure optional ntfy alerts for new identities, MAC changes, guest expiry and failed scans. These are separate from incident quiet hours. The last 100 saved-provider attempts include the time, kind, category and result. No message bodies or credentials appear in this history. Separate URLs are excluded. Provider acceptance cannot confirm phone receipt.
 
-In **v2.24.0**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
+In **v2.25.0**, open **Settings → Notifications** or **Monitoring → Notifications**. Both lead here. Existing settings stay in place.
 
 ## Set up a destination
 

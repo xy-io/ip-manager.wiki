@@ -2,7 +2,7 @@
 
 Verify the [Discovery](Discovery) guide and screenshots, baseline and privacy behaviour, stale identity handling, upgrade recovery, iOS access boundaries and the three newest releases on both front pages.
 
-**v2.24.0** · Check that the dashboard, full-page tools, browser favicon and site share one subnet grid. Test desktop search, mobile navigation, theme switching, save and discard.
+**v2.25.0** · Check that the dashboard, full-page tools, browser favicon and site share one subnet grid. Test desktop search, mobile navigation, theme switching, save and discard.
 
 Verify subscription QR codes contain only the intended server and topic. Check that API keys cannot access setup, tests report provider rejection, and existing direct URLs survive an upgrade. Use synthetic screenshots.
 
