@@ -1,5 +1,11 @@
 # Updating
 
+## Moving to v2.26.0
+
+Keep a full server backup, including the database, credentials and registrar key. The inventory JSON does not contain accounts. Run the normal updater and sign back in with your existing credentials. Verify the original administrator, an existing integration key and the bell. Add users or register a passkey only if needed.
+
+New account keys are stored separately. An older server cannot use them after a rollback. Legacy keys keep working. Keep a matching pre-upgrade backup and verify access after reverting.
+
 ## Moving to v2.25.0
 
 Back up your installation first. Existing destinations retain immediate alerts. To delay them, open **Notifications → Destinations** and save the delay for each provider. The server keeps stored credentials. No new monitor, schedule or trust decision is created on upgrade.

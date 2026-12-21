@@ -1,5 +1,7 @@
 # Backup & Restore
 
+User accounts, two-factor credentials, passkeys, API keys and personal inbox settings live outside inventory JSON. Keep a protected full server backup before an upgrade.
+
 Verified against **v2.18.0**. IP Manager offers a portable inventory export and optional scheduled backups. A JSON export is not a complete server backup.
 
 ## What the JSON backup includes

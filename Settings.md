@@ -1,5 +1,7 @@
 # Settings
 
+In v2.26.0, administrators can manage [accounts and roles](Accounts). Other users see their personal settings. Shared notification destinations are managed separately from the inbox.
+
 Registrar settings · [Light](https://ip-manager.app/screenshots/registrar-light-250.png) · [Dark](https://ip-manager.app/screenshots/registrar-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/registrar-mobile-250.png)
 
 **Settings → Domain Registrars** keeps the Settings sidebar or mobile menu. **Domain Tracker → Registrar settings** keeps the Domains menu. Both edit the same accounts. Browser Back returns to the previous section.
@@ -22,8 +24,12 @@ Open the gear on the dashboard or choose **Tools → Settings** on mobile. Searc
 | Integrations | Proxmox Sync | Connect a host and schedule updates. |
 | | [Domain Registrars](Domain-Tracker) | Open registrar settings to review connections. Manual domains remain available. |
 | | API Keys | Manage access for iOS and other integrations. |
-| System | Account | Change credentials or access network removal controls. |
-| | [Security](Two-Factor-Authentication) | Configure two-factor authentication. |
+| System | [Notification Centre](Notifications) | Read, search, acknowledge and snooze events. |
+| | My notifications | Choose inbox categories and badge quiet hours. |
+| | [Users](Accounts) | Add users and manage access. |
+| | Roles and permissions | Compare the three roles. |
+| | Account | Change credentials or access network removal controls. |
+| | [Security](Two-Factor-Authentication) | Manage passkeys, sessions and two-factor authentication. |
 | | [Backup](Backup-and-Restore) | Download, restore or schedule backups. |
 | | [Updates](Updating) | Check for updates, follow restart progress and review three recent releases. |
 | | Support | Review diagnostic information before sharing. |

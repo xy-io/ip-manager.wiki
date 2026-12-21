@@ -1,5 +1,7 @@
 # Release checklist
 
+For v2.26.0 verify account isolation, the original administrator, personal inbox state, fallback login, API key restrictions and the current [iOS handover](iOS-Client-Handover).
+
 Verify the [Discovery](Discovery) guide and screenshots, baseline and privacy behaviour, stale identity handling, upgrade recovery, iOS access boundaries and the three newest releases on both front pages.
 
 **v2.25.0** · Check that the dashboard, full-page tools, browser favicon and site share one subnet grid. Test desktop search, mobile navigation, theme switching, save and discard.

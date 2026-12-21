@@ -1,5 +1,21 @@
 # API
 
+## Account routes
+
+- POST /api/auth/passkey/options and POST /api/auth/passkey/verify start and complete a browser sign-in. Use the returned id and WebAuthn response. Restart the challenge with totpCode if totpRequired is true.
+- GET /api/account returns the current account, sessions, passkey metadata and two-factor status. DELETE /api/account/sessions/:id also accepts others, preserving the caller. POST /api/account/passkeys/options verifies the current password. POST /api/account/passkeys registers a response. DELETE /api/account/passkeys/:id removes your passkey.
+- GET and POST /api/users list and create users. PATCH and DELETE /api/users/:id change or remove another user. Administrators supply name, username, role and disabled. A password is required at creation and optional on edit.
+- GET /api/inbox returns rows, unread, quiet and preferences. POST /api/inbox accepts preferences or an action (read, unread, ack, snooze or all) with an event id except for all. Snooze minutes are 0, 15, 60 or 1440.
+- GET /api/keys omits secrets. POST /api/keys accepts optional owner, area and days in addition to label and scope. Save the key returned at creation or rotation. See [Accounts](Accounts) for options.
+
+These management routes require a browser session. The sign-in ceremony runs before a session exists.
+
+## v2.26.0 · API 1.5
+
+New capability flags are `namedAccounts`, `passkeys` and `notificationCentre`. They describe the server. They do not give API keys access to session-only routes. Keep using X-API-Key for the current iOS client. Existing keys default to the original administrator, All and no expiry. An individual key may now be limited by account role, area, expiration or a disabled account. Handle 403 separately from a lost login. Do not discard local edits on denial. Retain revision checks and refresh on 409.
+
+Personal inbox, account settings and passkey enrolment use web sessions in this release. Native inbox sync would need a separate access contract. No APNs registration or additional push is required. Test older servers, read-only accounts, expired keys, disable and re-enable, concurrent web edits and both healthy and incident snapshots.
+
 ## v2.25.0 fields
 
 API 1.4 retains the same routes and capability flags. Treat all additional fields as optional. Keep the original revision when saving and reload on HTTP 409.
@@ -49,9 +65,10 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 
 ```json
 {
-  "apiVersion": "1.4",
-  "serverVersion": "2.25.0",
+  "apiVersion": "1.5",
+  "serverVersion": "2.26.0",
   "capabilities": {
+    "namedAccounts": true, "passkeys": true, "notificationCentre": true,
     "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,
@@ -63,7 +80,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 }
 ```
 
-`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.4** as of v2.24.0.
+`apiVersion` gains a minor bump for additive changes and a major bump for anything a client must be updated to handle. It is **1.5** as of v2.26.0.
 
 **Test `capabilities`, not `apiVersion` or the server version.** A capability flag answers the only question a client actually has — "can I call this?" — and stays correct when a feature is present but switched off (`networkWatch` is `true` on any server that has the endpoints; whether the user enabled it is answered by `GET /api/watch/status`).
 

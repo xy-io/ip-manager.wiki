@@ -1,5 +1,7 @@
 # Troubleshooting
 
+For missing passkey controls check the HTTPS origin and browser support. If an integration receives 403, check the owner, expiry, scope and access area in [Accounts](Accounts). Password login remains available.
+
 ## An outage appears in history without a push
 
 Check the destination delay, quiet hours, parent monitor and maintenance window. Review provider responses under **Notifications → Discovery & delivery**. If ntfy accepted a message, check the phone subscription, topic permissions and Focus settings.

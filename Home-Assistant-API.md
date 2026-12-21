@@ -9,8 +9,8 @@ Added in **v1.33.0**. Device status reporting was broken until **v2.0.2** — se
 ## Generating an API key
 
 1. Open **Settings → API Keys**
-2. Enter a label (e.g. `Home Assistant`), leave the scope as **Read only**, and click **Create key**
-3. Copy the key, or use **Copy YAML** to grab a ready-made configuration block with your server's URL already filled in
+2. Select **Create API key**, choose an enabled account, enter a label, select **All** and **Read**, choose an expiry and click **Create key**
+3. Save the new key, then use **Copy YAML** and replace YOUR_API_KEY with the saved value
 
 The key is independent of your login credentials. You can regenerate or revoke it at any time — doing so immediately invalidates the old key but leaves your other keys working.
 
@@ -18,7 +18,7 @@ The key is independent of your login credentials. You can regenerate or revoke i
 
 Home Assistant only reads data, so a **read-only** key is the right choice — if it ever leaks it cannot modify anything. See [API](API) for the full endpoint reference and the write endpoints.
 
-> The generated YAML contains your live API key. Treat it like a password: don't paste it into public issues, forums, or screenshots.
+> After you replace the placeholder, the YAML contains a live API key. Treat it like a password: don't paste it into public issues, forums, or screenshots.
 
 ---
 

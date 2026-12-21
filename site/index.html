@@ -345,7 +345,7 @@
 
 <!-- WHAT'S NEW BANNER -->
 <div class="whats-new-bar">
-  <strong>v2.25.0</strong> — Choose how long a service must be down before you get an alert.
+  <strong>v2.26.0</strong> — Give each user their own login and notification history.
   <a href="#changelog">See what's new →</a>
 </div>
 
@@ -469,6 +469,13 @@
       </div>
 
       <div class="feat-card">
+        <div class="feat-icon indigo">📥</div>
+        <h3>Notification Centre</h3>
+        <a href="screenshots/inbox-light-260.png">Light view</a> · <a href="screenshots/inbox-dark-260.png">Dark view</a>
+        <p>Use the dashboard bell to catch up on recent events. Mark alerts as read, snooze them or choose what appears in your inbox. Other users keep their own preferences.</p>
+      </div>
+
+      <div class="feat-card">
         <div class="feat-icon amber">🔔</div>
         <h3>Service alerts and daily reports</h3>
         <a href="screenshots/messages-light-250.png">Light view</a> · <a href="screenshots/messages-dark-250.png">Dark view</a>
@@ -478,7 +485,7 @@
       <div class="feat-card">
         <div class="feat-icon indigo">🔑</div>
         <h3>API Keys &amp; Automation</h3>
-        <p>Give each script or client a named read-only or read/write key that you can revoke independently. Edit individual entries with conflict detection and discover supported capabilities. Account administration remains session-only. See the API reference for endpoint access.</p>
+        <p>Give each integration a separate key. Limit access by area, choose read-only or read/write access and set an expiry date. Rotate or revoke keys individually.</p>
       </div>
 
       <div class="feat-card">
@@ -574,8 +581,8 @@
 
       <div class="feat-card">
         <div class="feat-icon amber">🔒</div>
-        <h3>Security &amp; Two-Factor Authentication</h3>
-        <p>Fresh installs generate a unique password, stored as a bcrypt hash. Login throttling and expiring sessions protect browser access. Optional two-factor authentication adds an authenticator code and ten recovery codes; API clients keep using their own keys.</p>
+        <h3>Accounts and sign-in security</h3>
+        <p>Give each person read-only, editor or administrator access. Each user can set up two-factor authentication, add a passkey and sign out other sessions.</p>
       </div>
 
       <div class="feat-card">
@@ -725,9 +732,9 @@
 
       <div style="background:var(--slate-900);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:1.5rem;">
         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald);margin-bottom:.6rem">Latest release</div>
-        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.25.0</div>
-        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Alert delays and scheduled maintenance</div>
-        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Set alert delays, check response times and pause alerts during maintenance. Review matching and stale devices. Registrar settings stay in the menu you opened them from. <a href="screenshots/health-light-250.png">Service history</a> · <a href="screenshots/profile-dark-250.png">Maintenance</a> · <a style="color:var(--emerald)" href="https://github.com/xy-io/ip-manager/wiki/Discovery">Discovery guide</a> · <a style="color:var(--emerald)" href="screenshots/setup-light-250.png">Light</a> · <a style="color:var(--emerald)" href="screenshots/setup-dark-250.png">Dark</a> · <a style="color:var(--emerald)" href="screenshots/setup-mobile-250.png">Mobile</a></p>
+        <div style="font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.35rem;">v2.26.0</div>
+        <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.5rem;">Accounts and Notification Centre</div>
+        <p style="font-size:.78rem;color:var(--slate-300);line-height:1.6;margin-bottom:1.1rem;">Choose who can edit devices or change settings. Sign in with a passkey and review alerts you missed. <a href="screenshots/users-light-260.png">Users</a> · <a href="screenshots/inbox-dark-260.png">Notification Centre</a> · <a href="screenshots/bell-mobile-260.png">Mobile</a> · <a href="https://github.com/xy-io/ip-manager/wiki/Accounts">Setup guide</a></p>
         <a href="https://github.com/xy-io/ip-manager/releases/latest" target="_blank" rel="noopener"
            style="display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--emerald);text-decoration:none;">
           View release notes
@@ -742,11 +749,11 @@
           <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;">
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.24.0</strong> — Discovery, device trust and navigation</span>
+              <span><strong style="color:#e2e8f0">v2.25.0</strong> — Alert delays and scheduled maintenance</span>
             </li>
             <li style="display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--slate-300);">
               <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);flex-shrink:0"></span>
-              <span><strong style="color:#e2e8f0">v2.23.0</strong> — A shared layout for settings and tools</span>
+              <span><strong style="color:#e2e8f0">v2.24.0</strong> — Discovery, device trust and navigation</span>
             </li>
           </ul>
         </div>
@@ -837,7 +844,7 @@
 </section>
 
 <footer>
-  <p>IP Manager v2.25.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
+  <p>IP Manager v2.26.0 · Built for home labs · <span>PolyForm Noncommercial License</span></p>
   <p><a href="privacy.html" style="color:#6ee7b7">iPhone &amp; iPad app privacy policy</a></p>
 </footer>
 

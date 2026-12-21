@@ -1,5 +1,11 @@
 # iOS client handover
 
+## v2.26.0 · API 1.5
+
+New capability flags are `namedAccounts`, `passkeys` and `notificationCentre`. They describe the server. They do not give API keys access to session-only routes. Keep using X-API-Key for the current iOS client. Existing keys default to the original administrator, All and no expiry. An individual key may now be limited by account role, area, expiration or a disabled account. Handle 403 separately from a lost login. Do not discard local edits on denial. Retain revision checks and refresh on 409.
+
+Personal inbox, account settings and passkey enrolment use web sessions in this release. Native inbox sync would need a separate access contract. No APNs registration or additional push is required. Test older servers, read-only accounts, expired keys, disable and re-enable, concurrent web edits and both healthy and incident snapshots.
+
 ## v2.25.0 fields
 
 API 1.4 retains the same routes and capability flags. Treat all additional fields as optional. Keep the original revision when saving and reload on HTTP 409.
@@ -8,7 +14,7 @@ API 1.4 retains the same routes and capability flags. Treat all additional field
 - Discovery review may include lastSeen and random for managed devices. Do not infer trust from a match. Continue to send id and token for each selected row.
 - Browser-only provider rule fields include delay in seconds (0, 60, 120 or 300), criticalNow, group, hideIP, format (compact, standard or detailed), appUrl (optional HTTPS base URL), reportTime (HH:MM server time) and sections (availability, incidents, discovery, renewals). Use reuse to retain stored credentials. API keys do not receive provider configuration.
 
-For the iOS team, show a slow response separately from availability and display maintenance in the device time zone. Keep provider editing in the browser. A notification link opens the web incident. Avoid a duplicate local push for the same server incident. The Notification Centre and multi-user accounts are planned for v2.26.0.
+For the iOS team, show a slow response separately from availability and display maintenance in the device time zone. Keep provider editing in the browser. A notification link opens the web incident. Avoid a duplicate local push for the same server incident. See the v2.26.0 access notes above.
 
 ### Native review workflow
 
@@ -37,9 +43,10 @@ GET /api/capabilities
 
 ```json
 {
-  "apiVersion": "1.4",
-  "serverVersion": "2.25.0",
+  "apiVersion": "1.5",
+  "serverVersion": "2.26.0",
   "capabilities": {
+    "namedAccounts": true, "passkeys": true, "notificationCentre": true,
     "discoveryReview": true, "monitoring": true, "incidents": true,
     "inventory": true, "networks": true, "ping": true, "serviceHealth": true,
     "domains": true, "domainWrite": true, "arpScan": true, "arpPresence": true,

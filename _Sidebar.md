@@ -1,6 +1,7 @@
 **IP Manager**
 - [Home](Home)
 - [Settings](Settings)
+- [Accounts and permissions](Accounts)
 - [What's New](Whats-New)
 
 ---

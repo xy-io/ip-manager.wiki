@@ -1,5 +1,19 @@
 # Notifications
 
+## Personal notifications in v2.26.0
+
+Use the dashboard bell to see up to four recent events. Open **Notification Centre** for the searchable history. The server keeps the latest 500 events across the installation. Personal sign-ins are visible to the account involved. Failed sign-ins are visible to administrators.
+
+Bell · [Light](https://ip-manager.app/screenshots/bell-light-260.png) · [Dark](https://ip-manager.app/screenshots/bell-dark-260.png) · [Mobile](https://ip-manager.app/screenshots/bell-mobile-260.png)
+
+Open an event to mark it read. Acknowledge it to record your own review. Snooze for 15 minutes, an hour or a day to hide it from the badge until it returns. A snooze does not send a reminder through ntfy. To acknowledge an incident for everyone use **Monitoring → Incidents**.
+
+History · [Light](https://ip-manager.app/screenshots/inbox-light-260.png) · [Dark](https://ip-manager.app/screenshots/inbox-dark-260.png) · [Mobile](https://ip-manager.app/screenshots/inbox-mobile-260.png)
+
+**My notifications** filters the history for your account. Quiet hours pause the badge on the server clock. Shared delivery rules and ntfy continue independently. The inbox uses server events, so an outage can appear there even when the ntfy delay prevents delivery.
+
+Preferences · [Light](https://ip-manager.app/screenshots/preferences-light-260.png) · [Dark](https://ip-manager.app/screenshots/preferences-dark-260.png) · [Mobile](https://ip-manager.app/screenshots/preferences-mobile-260.png)
+
 Delivery rules · [Light](https://ip-manager.app/screenshots/alerts-light-250.png) · [Dark](https://ip-manager.app/screenshots/alerts-dark-250.png) · [Mobile](https://ip-manager.app/screenshots/alerts-mobile-250.png)
 
 ## Service alerts in v2.25.0

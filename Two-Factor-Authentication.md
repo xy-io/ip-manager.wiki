@@ -1,5 +1,7 @@
 # Two-Factor Authentication
 
+In v2.26.0 each account has its own authenticator and recovery codes. The recovery command below applies to the **original administrator**. For a named user, append `--user USERNAME` to the disable-totp command and restart the service. A missing name stops the operation. See [Accounts](Accounts) for passkeys.
+
 From **v2.8.0** you can add a 6-digit code from an authenticator app to your sign-in.
 
 It is **optional and off by default**. Nothing about your login changes unless you deliberately turn it on.

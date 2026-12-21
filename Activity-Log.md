@@ -1,5 +1,7 @@
 # Activity Log
 
+In v2.26.0 browser events identify the signed-in username where available. API events retain the key label. Opening or snoozing an inbox item is personal and leaves the shared incident unchanged.
+
 From **v2.2.0** IP Manager keeps a system-level record of what has happened: who signed in, what changed, and when. Find it in **Settings → Activity**.
 
 This is distinct from the per-entry change history you reach from an individual IP card. That records *what* changed about one device; this records *everything that happened to the system*, including events with no entry attached — sign-ins, API key changes, configuration updates.

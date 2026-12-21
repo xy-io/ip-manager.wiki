@@ -1,14 +1,14 @@
 # IP Manager
 
-In **v2.25.0**, [delay alerts](Notifications) for short outages, [schedule maintenance](Monitoring) and [review suggested matches](Discovery). Existing monitors and scan schedules keep their settings.
+In **v2.26.0**, [add users and passkeys](Accounts) or use the bell to open your [Notification Centre](Notifications). Existing monitors and scan schedules keep their settings.
 
 Start with [Discovery and device trust](Discovery) to review identities, plan a quiet first scan and configure ntfy alerts.
 
-**v2.25.0** · Open the [Settings guide](Settings) to find all 15 sections. Settings, Monitoring, Network Watch and Domain Tracker share navigation and theme controls. The IP cards keep their layout and information.
+**v2.26.0** · Open the [Settings guide](Settings) to find the sections available to your role. Settings, Monitoring, Network Watch and Domain Tracker share navigation and theme controls. The IP cards keep their layout and information.
 
 A clean, fast web app for managing your home network's IP addresses — built to replace the spreadsheet you've been using for years.
 
-Documentation updated for **v2.25.0**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
+Documentation updated for **v2.26.0**. Deploy it as a lightweight LXC container on Proxmox to track your inventory, reachability, services and dependencies.
 
 ---
 

@@ -1,5 +1,9 @@
 # Testing
 
+## v2.26.0 account checks
+
+Test an existing installation and a blank one, password and passkey sign-in, recovery codes, session revocation, disabled accounts, editor and reader restrictions, key expiry, area restrictions, and separate inbox state. Verify that acknowledging a personal notification does not change shared incidents. Run 15 terminal paths from the listed releases through v2.25.0, plus six browser upgrades from v2.21.5 through v2.25.0. Verify retained keys and repeat the updater on each installation.
+
 ## v2.25.0 notification checks
 
 Use a disposable database and stub transports. For the web upgrade tests, substitute the GitHub release response and systemd process management locally, then run the Linux worker test on the release runner. Exercise immediate and delayed alerts, brief failures, per-provider acceptance, rejected delivery, parent outages, grouped drops, critical overrides, quiet hours and recovery-only routing. Verify optional fields decode in the iOS project. Test one-off and weekly maintenance boundaries, retention of probe history and stale edits. Check both registrar menus and Back on desktop and phone.

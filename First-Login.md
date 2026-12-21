@@ -67,7 +67,7 @@ On restart, the file-based plaintext replacement is migrated to a bcrypt hash. L
 - Login attempts are throttled after repeated failures. Sessions expire after seven idle days or thirty days in total.
 - Optional authenticator-based sign-in is documented in [Two-Factor Authentication](Two-Factor-Authentication). External clients use their own [API keys](API).
 - If the server detects the credentials are still set to `admin` / `admin`, the entire API is locked down (HTTP 423) except for the change-password endpoint — the app will show a mandatory change-password screen until this is resolved
-- There is no multi-user support — IP Manager is designed for single-user home lab use
+- Use [Accounts](Accounts) to add named users. The file-based password reset above is for the original administrator only.
 
 ---
 
