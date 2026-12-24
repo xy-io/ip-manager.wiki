@@ -1,5 +1,7 @@
 # Updating
 
+Use Settings → Updates to install v2.26.1. This patch needs no configuration changes.
+
 ## Moving to v2.26.0
 
 Keep a full server backup, including the database, credentials and registrar key. The inventory JSON does not contain accounts. Run the normal updater and sign back in with your existing credentials. Verify the original administrator, an existing integration key and the bell. Add users or register a passkey only if needed.

@@ -10,7 +10,7 @@
 
 These management routes require a browser session. The sign-in ceremony runs before a session exists.
 
-## v2.26.0 · API 1.5
+## v2.26.1 · API 1.5
 
 New capability flags are `namedAccounts`, `passkeys` and `notificationCentre`. They describe the server. They do not give API keys access to session-only routes. Keep using X-API-Key for the current iOS client. Existing keys default to the original administrator, All and no expiry. An individual key may now be limited by account role, area, expiration or a disabled account. Handle 403 separately from a lost login. Do not discard local edits on denial. Retain revision checks and refresh on 409.
 
@@ -66,7 +66,7 @@ Grant the narrowest scope that works. Home Assistant only ever reads, so a read-
 ```json
 {
   "apiVersion": "1.5",
-  "serverVersion": "2.26.0",
+  "serverVersion": "2.26.1",
   "capabilities": {
     "namedAccounts": true, "passkeys": true, "notificationCentre": true,
     "discoveryReview": true, "monitoring": true, "incidents": true,

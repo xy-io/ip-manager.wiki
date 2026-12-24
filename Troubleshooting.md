@@ -1,5 +1,7 @@
 # Troubleshooting
 
+In v2.26.1, select **Daily summary** from the bell to see the full report. If only the heading appears, reload the dashboard after updating. You can also open the report from **Notification Centre**.
+
 For missing passkey controls check the HTTPS origin and browser support. If an integration receives 403, check the owner, expiry, scope and access area in [Accounts](Accounts). Password login remains available.
 
 ## An outage appears in history without a push

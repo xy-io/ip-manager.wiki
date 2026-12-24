@@ -1,5 +1,7 @@
 # Notifications
 
+In v2.26.1, select **Daily summary** from the bell to see the full report. If only the heading appears, reload the dashboard after updating. You can also open the report from **Notification Centre**.
+
 ## Personal notifications in v2.26.0
 
 Use the dashboard bell to see up to four recent events. Open **Notification Centre** for the searchable history. The server keeps the latest 500 events across the installation. Personal sign-ins are visible to the account involved. Failed sign-ins are visible to administrators.

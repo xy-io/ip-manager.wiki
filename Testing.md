@@ -1,5 +1,9 @@
 # Testing
 
+## v2.26.1 notification details
+
+Open Daily summary from the bell and Notification Centre on desktop and a phone in both orientations. Check that the dialog is centred, can scroll and closes with Escape, the close button or a click outside.
+
 ## v2.26.0 account checks
 
 Test an existing installation and a blank one, password and passkey sign-in, recovery codes, session revocation, disabled accounts, editor and reader restrictions, key expiry, area restrictions, and separate inbox state. Verify that acknowledging a personal notification does not change shared incidents. Run 15 terminal paths from the listed releases through v2.25.0, plus six browser upgrades from v2.21.5 through v2.25.0. Verify retained keys and repeat the updater on each installation.
